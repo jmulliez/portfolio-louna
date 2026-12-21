@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Louna Clouet</title>
+<meta name="claude:search" content="Portfolio de Louna Clouet, étudiante en BTS communication. Site rose à faire défiler, avec grands titres animés, parcours de formation, compétences et galerie photo.">
+<style>
+/*FONTS*/
+:root{--rose:#ff90d4;--clair:#ffd1ed;--fonce:#c2247f;--encre:#4a0d31;--blanc:#fff}
+html{overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--rose);color:var(--blanc);font-family:Quicksand,system-ui,sans-serif;font-weight:700;overflow-x:clip}
+h1,h2,h3,.titre{font-family:Sniglet,system-ui,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#barre{position:fixed;left:0;top:0;height:5px;width:100%;background:var(--blanc);transform-origin:left;transform:scaleX(0);z-index:40}
+nav{position:fixed;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;z-index:30;pointer-events:none}
+nav a{pointer-events:auto;color:var(--encre);background:var(--blanc);text-decoration:none;padding:9px 16px;border-radius:99px;font-size:13px;transition:transform .25s}
+nav a:hover{transform:rotate(-4deg) scale(1.08)}
+nav div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){nav>a{display:none}nav div{margin:auto;flex-wrap:nowrap}nav a{padding:7px 7px;font-size:11px;white-space:nowrap}nav span{display:none}nav div{gap:4px}}
+</style>
+<div id="barre"></div>
+<nav><span></span><div><a href="#moi">À propos</a><a href="#formation">Formations</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+#mono{position:fixed;z-index:0;left:50%;top:50%;width:min(94vw,940px);translate:-50% -50%;overflow:visible;transition:left 1.1s cubic-bezier(.75,0,.2,1),top 1.1s cubic-bezier(.75,0,.2,1),width 1.1s cubic-bezier(.75,0,.2,1)}
+#mono>path{fill:none;stroke:var(--fonce);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width 1s,opacity .6s}
+#mono .lettres{fill:var(--fonce);stroke:var(--fonce);stroke-width:0;transition:stroke-width 1s}
+#mono.range{left:58px;top:38px;width:92px;z-index:31}
+#mono.range>path{stroke-width:34}
+#mono.range .lettres{stroke-width:6}
+
+@media(max-width:600px){#mono.range{top:70px;left:44px;width:70px}}
+</style>
+<svg id="mono" viewBox="0 0 600 400" aria-label="Initiales CL" role="img"><path d="M308 125C308 90 290 68 228 67C150 66 84 125 84 205C84 285 145 337 220 337C255 337 280 331 304 321C345 300 340 70 362 70L440 68L400 74L387 312C386 332 405 336 450 336C500 336 515 322 528 282"/><defs><mask id="mc" maskUnits="userSpaceOnUse" x="-20" y="-20" width="640" height="440"><path class="m" d="M308 125C308 90 290 68 228 67C150 66 84 125 84 205C84 285 145 337 220 337C255 337 280 331 304 321" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="ml" maskUnits="userSpaceOnUse" x="-20" y="-20" width="640" height="440"><path class="m" d="M308 125C308 90 340 68 362 70L440 68L398 74L386 332L346 337L386 332C400 336 425 336 450 336C500 336 515 322 528 282" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="lettres"><path mask="url(#mc)" d="M228.7 74.4Q204 74.4 181.2 82.5Q158.4 90.6 141 106.3Q123.5 122 113 144.9Q102.6 167.9 102.6 197.7Q102.6 220 108.1 238.4Q113.6 256.7 123.1 271.3Q132.6 285.9 145.3 296.8Q158 307.6 172.5 314.8Q187 322 202.5 325.6Q218 329.1 233 329.1Q242.5 329.1 250.4 328.6Q258.3 328 266.3 326.5Q274.3 325 282.9 322.5Q291.6 320.1 302.5 316.5L306.2 328Q295.8 333.1 283.8 336.4Q271.9 339.8 260.2 341.9Q248.6 343.9 237.9 344.8Q227.1 345.7 218.8 345.7Q197.3 345.7 177.6 341.1Q157.8 336.4 140.9 328Q123.9 319.5 110 307.2Q96.1 295 86.2 279.7Q76.3 264.4 71 246.6Q65.7 228.7 65.7 208.6Q65.7 186.9 71 167.4Q76.3 148 86.3 131.5Q96.3 115.1 110.6 101.7Q124.9 88.4 142.7 79.1Q160.6 69.9 181.6 64.9Q202.6 60 226.1 60Q255.9 60 278 63.5Q300.1 66.9 317.1 71.2L311.4 137.2H299.3V134Q299.3 123.9 296.9 113.4Q294.4 102.8 286.9 94.1Q279.4 85.5 265.5 79.9Q251.6 74.4 228.7 74.4Z"/><path mask="url(#ml)" d="M375.1 326.2Q376.1 299.9 376.9 274.3Q377.8 248.6 378.7 225.2Q379.6 201.7 380.2 181.4Q380.8 161 381.3 145.4Q381.8 129.9 382.1 119.8Q382.4 109.7 382.4 106.8Q382.4 98.3 381.2 93Q380 87.6 377.6 84.6Q375.3 81.5 371.6 80.2Q368 78.9 363 78.2L354.5 77V65.5Q358.9 66.3 364.8 67.1Q369.9 67.7 377.3 68.1Q384.7 68.5 394.8 68.5Q404.9 68.5 417 67.8Q429.1 67.1 443.7 65.5V77Q438.6 77.4 434.8 77.8Q430.9 78.2 427.6 78.4Q424.2 78.7 421 78.9Q417.9 79.1 414.3 79.3Q413.4 105.6 412.5 131.3Q411.6 157.1 410.7 180.5Q409.8 203.8 409.1 224.3Q408.4 244.7 407.8 260.3Q407.2 275.9 406.9 285.9Q406.6 296 406.6 298.8Q406.6 308.2 410 314Q413.4 319.7 419.7 322.7Q426 325.8 434.9 326.9Q443.7 328 455 328Q470.8 328 481.9 325.4Q493.1 322.8 500.9 316.9Q508.7 311 513.6 301.1Q518.5 291.3 521.7 276.5H534.3Q533.5 281.8 531.9 290.4Q530.4 299 528.1 308.5Q525.8 318.1 522.8 327.6Q519.7 337 516.2 343.9Q495.2 343.4 475.5 342.3Q455.8 341.2 439.3 340.2Q422.8 339.2 410.6 338.4Q398.4 337.6 392.4 337.6Q382.4 337.6 371.1 338Q359.9 338.4 345.1 340L345.5 328.8Q350.6 328.4 354.5 328Q358.5 327.6 361.9 327.2Q365.2 326.8 368.4 326.6Q371.5 326.4 375.1 326.2Z"/></g><path class="b" d="M308 125C308 90 290 68 228 67C150 66 84 125 84 205C84 285 145 337 220 337C255 337 280 331 304 321"/><path class="b" d="M308 125C308 90 340 68 362 70L440 68L398 74L386 332L346 337L386 332C400 336 425 336 450 336C500 336 515 322 528 282"/></svg>
+
+<style>
+#accueil{height:880vh}
+.colle{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#accueil h1{position:absolute;left:0;right:0;top:13%;text-align:center;font-size:17.5vw;white-space:nowrap;will-change:transform}
+#accueil h1 i{display:inline-block;font-style:normal;transform:translateY(-130%) rotate(18deg);opacity:0;transition:transform .9s cubic-bezier(.2,1.5,.4,1),opacity .4s}
+#accueil h1{font-family:Simonetta,serif;text-transform:none;font-size:16.5vw}
+#accueil h1{display:grid;justify-items:center;align-items:center}
+#accueil h1 span{grid-area:1/1;will-change:transform}
+#accueil h1 .t1{font-size:1.25em}
+#accueil h1 .t2{opacity:0}
+#accueil h1 b{display:inline-block;width:.25em}
+@media(max-width:600px){#accueil h1{font-size:28vw;line-height:.9}#accueil h1 b{display:block;width:auto}#accueil h1 .t1{font-size:.75em}}
+.pret #accueil h1 i{transform:none;opacity:1}
+.flot{position:absolute;will-change:transform}
+.pellicule{width:clamp(80px,12vw,170px);background:#fff;padding:8px 8px 34px;display:grid;gap:8px;box-shadow:0 18px 40px #4a0d3140;position:relative;color:var(--fonce);text-align:center}
+.pellicule::after{content:"♡";position:absolute;bottom:2px;left:0;right:0;font-size:24px}
+.ph{background:linear-gradient(150deg,var(--clair),#ffb3e0) center/cover;display:grid;place-items:center;color:var(--fonce);font-size:13px;text-align:center}
+.pellicule .ph{aspect-ratio:1}
+#portrait{right:5vw;bottom:-4vh;width:clamp(150px,24vw,360px);height:66vh;font-size:16px}
+#portrait{right:0;bottom:-2vh;width:auto;height:70vh;aspect-ratio:186/440;border:0;border-radius:0;box-shadow:none}
+#appareil{left:40%;top:60%;width:clamp(130px,20vw,290px);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 8px 0 #fff8)}
+.indice{position:absolute;bottom:18px;left:50%;translate:-50%;font-size:13px;animation:rebond 1.4s infinite ease-in-out}
+@keyframes rebond{50%{transform:translateY(9px)}}
+@media(max-width:700px){#portrait{height:46vh;right:0}#appareil{left:52%;top:40%;width:36vw}}
+</style>
+<section id="accueil" data-p>
+ <div class="colle">
+  <h1 aria-label="Portfolio, Clouet Louna"></h1>
+  <div class="flot pellicule" data-v="-.9" data-r="-24" style="left:7vw;top:35%"><div class="ph" data-photo="p1">photo 1</div><div class="ph" data-photo="p2">photo 2</div><div class="ph" data-photo="p3">photo 3</div></div>
+  <div class="flot pellicule" data-v="-1.35" data-r="-8" style="left:19vw;top:46%"><div class="ph" data-photo="p4">photo 4</div><div class="ph" data-photo="p5">photo 5</div><div class="ph" data-photo="p6">photo 6</div></div>
+  <img class="flot" id="appareil" data-v="-.55" data-r="6" src="{{camera}}" alt="Appareil photo dessiné">
+  <div class="flot ph" id="portrait" data-v="-.25" data-r="0" role="img" aria-label="Louna de dos, prenant une photo avec son téléphone" style="background:url({{louna}}) right bottom/contain no-repeat"></div>
+  <div class="indice">fais défiler ↓</div>
+ </div>
+</section>
+
+<style>
+.ruban{background:var(--blanc);color:var(--fonce);overflow:hidden;white-space:nowrap;padding:14px 0;rotate:-3deg;margin:-30px -3vw 0;width:106vw;position:relative;z-index:3}
+.ruban div{display:inline-block;font:400 clamp(24px,4vw,52px) Sniglet,sans-serif;text-transform:uppercase;will-change:transform}
+.ruban.inv{rotate:2deg;background:var(--encre);color:var(--clair);margin-top:0}
+</style>
+<div class="ruban" data-m="-1"><div></div></div>
+
+<style>
+#moi{height:600vh;margin-top:-20px}
+#moi .colle{--t:0;background:color-mix(in srgb,#ffe4f5 calc(var(--t)*100%),#4a0d31);color:var(--encre)}
+.piste{display:flex;height:100%;will-change:transform}
+.pan{flex:0 0 100%;height:100%;position:relative;min-width:0}
+.p-titre{display:grid;place-content:center;text-align:center}
+#moi h2{color:#fff;font-family:Simonetta,serif;text-transform:none;font-size:clamp(64px,15vw,230px)}
+.pan h3{font:400 clamp(40px,min(7vw,11vh),104px)/1 Simonetta,serif;color:var(--fonce);text-transform:none}
+.p-qualites{overflow:hidden}
+#mono.sombre .lettres{fill:var(--rose);stroke:var(--rose)}
+.p-qui{display:flex;align-items:center;justify-content:center;gap:7vw;padding:70px 6vw 20px}
+.polaroid{background:#fff;padding:14px 14px 40px;box-shadow:0 30px 60px #4a0d3140;rotate:-4deg;flex:none}
+.polaroid div{height:min(68vh,44vw);aspect-ratio:3/5;background:var(--rose);overflow:hidden;position:relative}
+.polaroid img{position:absolute;right:0;bottom:0;height:96%}
+.p-qui .texte{max-width:560px;font:400 clamp(18px,min(2vw,3.2vh),28px)/1.5 Simonetta,serif}
+.p-qui .grand{font-size:1.5em;margin:12px 0 26px;line-height:1.25}
+.p-qui h4{font:700 14px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--fonce);margin-bottom:6px}
+.signe{display:block;font:400 2.2em Simonetta,serif;color:var(--fonce);margin-top:18px;rotate:-6deg;width:max-content}
+.p-passions h3{position:absolute;left:6vw;top:13%}
+.passion{position:absolute;width:min(var(--w),calc(var(--w)*1.7*var(--vh,1)))}
+.passion .ph{border:6px solid #fff;box-shadow:0 20px 45px #4a0d3130;aspect-ratio:var(--r);width:100%;color:var(--fonce)}
+.passion svg{width:46%;max-height:70%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.passion small{display:block;font:700 12px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;color:var(--fonce)}
+.passion figcaption{font:400 clamp(20px,min(2.4vw,4vh),34px) Simonetta,serif;margin-top:6px}
+.c-voile{left:6%;top:40%;--w:min(18vw,30vh);--r:3/4}
+.c-auto{left:28%;top:33%;--w:min(23vw,42vh);--r:4/3}
+.c-biathlon{left:51%;top:62%;--w:min(16vw,26vh);--r:4/3}
+.c-cuisine{left:63%;top:22%;--w:min(17vw,32vh);--r:1}
+.c-lecture{left:80%;top:52%;--w:min(15vw,27vh);--r:3/4}
+.p-qualites h3{position:absolute;left:6vw;top:13%}
+.p-qualites ul{list-style:none;position:absolute;inset:28% 6vw 6% 6vw;display:flex;flex-direction:column;justify-content:space-around}
+.p-qualites li{font:400 clamp(44px,min(8vw,13vh),130px)/1 Simonetta,serif;width:max-content}
+.p-qualites li:nth-child(1){margin-left:8%}.p-qualites li:nth-child(2){margin-left:48%;color:var(--fonce)}.p-qualites li:nth-child(3){margin-left:18%;color:var(--fonce)}.p-qualites li:nth-child(4){margin-left:52%}
+.p-qualites img{position:absolute;width:clamp(70px,11vw,160px)}
+.p-qualites .f1{right:6%;top:14%}.p-qualites .f2{left:5%;bottom:8%}
+.p-objectifs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;text-align:center}
+.avenir{font:400 clamp(30px,5vw,70px) Simonetta,serif}
+@media(max-width:700px){
+.p-qui{flex-direction:column;gap:18px;padding:96px 24px 16px;justify-content:flex-start}
+.polaroid{padding:9px 9px 22px}.polaroid div{height:34vh}
+.p-qui .texte{font-size:17px}.p-qui .grand{margin:6px 0 14px}.signe{display:none}
+.pan h3{font-size:44px}
+.p-passions h3,.p-qualites h3{left:20px;top:96px}
+.collage{position:absolute;left:20px;right:20px;top:160px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.passion{position:static;width:auto;translate:none!important}.passion .ph{aspect-ratio:auto;height:13vh;border-width:4px}
+.c-lecture{grid-column:1/-1;justify-self:center;width:50%}
+.p-qualites ul{inset:28% 20px 10% 20px}.p-qualites li:nth-child(n){margin-left:0}.p-qualites li:nth-child(even){margin-left:auto}
+}
+</style>
+<section id="moi" data-p>
+ <div class="colle">
+  <div class="piste">
+   <div class="pan p-titre">
+    <h2><span style="display:block">À propos</span><span style="display:block">de moi</span></h2>
+   </div>
+   <div class="pan p-qui">
+    <figure class="polaroid" data-v="-.05"><div><img src="{{louna}}" alt="Louna de dos, prenant une photo"></div></figure>
+    <div class="texte">
+     <h3>Qui je suis</h3>
+     <p class="grand">Étudiante en BTS communication.</p>
+     <h4>Mon parcours</h4>
+     <p>J’ai choisi la communication pour me rapprocher de mes passions et en faire mon métier.</p>
+     <b class="signe">CL</b>
+    </div>
+   </div>
+   <div class="pan p-passions">
+    <h3>Mes passions</h3>
+    <div class="collage"><figure class="passion c-voile" data-v=".12"><small>Sport</small><div class="ph" data-photo="voile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M31 6v40M31 8c14 9 20 22 21 34H31M27 16c-9 8-14 17-16 26h16M8 49h48l-8 9H16z"/></svg></div><figcaption>Voile</figcaption></figure><figure class="passion c-auto" data-v="-.1"><small>Sport</small><div class="ph" data-photo="auto"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 42h6m12 0h20m12 0h6v-7l-14-4-10-9H24l-6 10-14 3zM26 22v9h20"/><circle cx="16" cy="43" r="6"/><circle cx="48" cy="43" r="6"/></svg></div><figcaption>Sport auto</figcaption></figure><figure class="passion c-biathlon" data-v=".22"><small>Sport</small><div class="ph" data-photo="biathlon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="5"/><path d="M32 2v10M32 52v10M2 32h10M52 32h10"/></svg></div><figcaption>Biathlon</figcaption></figure><figure class="passion c-cuisine" data-v=".04"><small>À la maison</small><div class="ph" data-photo="cuisine"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40V30c-12-2-10-18 3-16 3-10 19-10 22 0 13-2 15 14 3 16v10zM18 40v14h28V40"/></svg></div><figcaption>Cuisine</figcaption></figure><figure class="passion c-lecture" data-v=".3"><small>Au calme</small><div class="ph" data-photo="lecture"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16C24 10 14 10 6 13v39c8-3 18-3 26 3 8-6 18-6 26-3V13c-8-3-18-3-26 3zm0 0v39"/></svg></div><figcaption>Lecture</figcaption></figure></div>
+   </div>
+   <div class="pan p-qualites">
+    <h3>Mes qualités</h3>
+    <ul><li>Créative</li><li>Motivée</li><li>Organisée</li><li>Curieuse</li></ul>
+    <img src="{{hibiscus}}" alt="" class="tourne f1" data-v=".35"><img src="{{sakura}}" alt="" class="tourne f2" data-v="-.2">
+   </div>
+   <div class="pan p-objectifs">
+    <h3>Mes objectifs</h3>
+    <p class="avenir">À venir…</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#formation{height:260vh;background:var(--rose)}
+#formation .colle{display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:60px 4vw 20px}
+#formation h2{text-align:center;font-size:clamp(34px,min(8vw,12vh),120px);color:#fff}
+#frise{position:relative;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3vw;width:100%;max-width:860px;margin:0 auto}
+.etape{display:grid;justify-items:center;align-content:start;gap:16px;text-align:center}
+.an{font:400 clamp(30px,4.6vw,60px) Sniglet,sans-serif;line-height:1}
+.point{width:84px;height:84px;border-radius:50%;background:var(--c);border:6px solid var(--clair);display:grid;place-items:center;position:relative;z-index:1}
+.point svg{width:56%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.carte{background:#fff;color:var(--encre);border-radius:8px;border:10px solid var(--clair);box-shadow:0 18px 36px #4a0d3133;padding:22px 18px;width:100%;align-self:stretch;display:grid;justify-items:center;align-content:start;gap:10px}
+.carte h3{font-size:clamp(20px,2.4vw,34px);color:var(--fonce)}
+.carte p{font-size:clamp(12px,1.15vw,15px);line-height:1.45}
+.statut{background:var(--c);font-family:Sniglet,sans-serif;color:#fff;border-radius:99px;padding:7px 14px;font-size:13px}
+.an,.point,.carte{opacity:0;transform:translateY(40px) scale(.9);transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.point{transition-delay:.08s}.carte{transition-delay:.16s}
+.etape.vu>*{opacity:1;transform:none}
+.etape:nth-of-type(1) .carte{rotate:-2deg}.etape:nth-of-type(2) .carte{rotate:2deg}
+.fleur{position:absolute;width:clamp(70px,12vw,170px);pointer-events:none}
+@media(max-width:760px){#formation img[src]:first-child{display:none}}
+#trajet{position:absolute;left:25%;right:8%;border-top:4px dashed #fff;top:calc(clamp(30px,4.6vw,60px) + 58px)}
+#avion{position:absolute;width:42px;top:-23px;left:0;margin-left:-21px;fill:#fff}
+.etape.plus{display:flex;align-items:center;gap:16px;text-align:left;width:100%;max-width:860px;margin:0 auto}
+.plus .point{flex:none;width:72px;height:72px}
+.plus .carte{display:flex;justify-content:space-between;align-items:center;gap:14px;border:8px solid var(--clair);padding:10px 22px}
+.plus em{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--fonce)}
+.plus h3{font-size:clamp(19px,2vw,28px)}.plus .statut{flex:none}
+@media(max-width:760px){.etape.plus{margin-top:8px}.plus .point{width:60px;height:60px}.plus .carte{flex-direction:column;align-items:flex-start;gap:6px}
+#formation .colle{gap:2.5vh;padding:80px 16px 12px;justify-content:flex-start}
+#frise{grid-template-columns:1fr;gap:12px}
+.etape{grid-template-columns:60px 1fr;gap:4px 14px;justify-items:start;text-align:left}
+.an{grid-column:2;font-size:24px}.point{grid-column:1;grid-row:1/3;width:60px;height:60px;border-width:4px;align-self:center}
+.carte{grid-column:2;justify-items:start;padding:10px 14px;gap:5px;border-radius:16px}.carte h3{font-size:19px}.carte p{font-size:11.5px}.statut{font-size:11px;padding:4px 10px}
+#trajet{display:none}}
+</style>
+<section id="formation" data-p>
+ <div class="colle">
+  <img class="fleur tourne" src="{{hibiscus}}" alt="" style="left:2%;top:13%">
+  <img class="fleur" src="{{sakura}}" alt="" style="right:1%;bottom:3%">
+  <h2>Mes formations</h2>
+  <ol id="frise">
+   <span id="trajet" aria-hidden="true"><svg id="avion" viewBox="0 0 24 24"><path d="M22 12c0-1-1-1.500-2-1.500h-5L9 2H7l3 8.500H5L3 8H1.500L3 12l-1.500 4H3l2-2.500h5L7 22h2l6-8.500h5c1 0 2-.5 2-1.500z"/></svg></span>
+   <li class="etape"><b class="an">2023–2026</b><span class="point" style="--c:#7a1150"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20z"/></svg></span>
+    <div class="carte"><h3>Bac pro ASSP</h3><p>Accompagnement, soins et services à la personne<br>Lycée Charles-de-Gonzague, Charleville-Mézières</p><span class="statut" style="--c:#c2247f">✓ Obtenu</span></div></li>
+   <li class="etape"><b class="an">2026–2028</b><span class="point" style="--c:#c2247f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5zM7 14l1.500 6h3L10 14.500M19 9c1.500 1.500 1.500 4.500 0 6"/></svg></span>
+    <div class="carte"><h3>BTS communication</h3><p>Lycée Madame de Sévigné, Charleville-Mézières</p><span class="statut" style="--c:#e8508f">● En cours</span></div></li>
+  </ol>
+  <div class="etape plus"><span class="point" style="--c:#4a0d31"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M7 8l3 3M17 8l-3 3M7 16l3-3M17 16l-3-3M10 10h4v4h-4z"/></svg></span>
+   <div class="carte"><div><em>Formation en plus</em><h3>Télépilotage de drone</h3><p>Aéronefs de moins de 250 g, délivrée par AlphaTango</p></div><span class="statut" style="--c:#4a0d31">Valide jusqu'en 2031</span></div></div>
+ </div>
+</section>
+
+<style>
+#competences{height:460vh}
+#competences h2{position:absolute;top:11%;width:100%;text-align:center;font-size:clamp(40px,min(11.5vw,11vh),130px)}
+#tel{position:absolute;left:50%;top:58%;width:min(80vw,300px);height:min(70vh,610px);border:10px solid #170610;border-radius:52px;background:linear-gradient(165deg,#ffc4e6 25%,#ff9fd6 55%,#ff6bbd 80%,#c2247f);box-shadow:0 0 0 3px #8d6a7e,0 40px 80px #4a0d3166;container-type:size;display:flex;flex-direction:column;color:var(--encre)}
+.etat{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 0;font-size:13px;height:42px}
+.ilot{position:absolute;left:50%;top:9px;translate:-50% 0;width:32%;height:25px;border-radius:20px;background:#170610}
+.droite{display:flex;gap:6px;align-items:center}
+.reseau{width:16px;height:11px;background:var(--encre);clip-path:polygon(0 70%,18% 70%,18% 100%,27% 100%,27% 45%,45% 45%,45% 100%,55% 100%,55% 22%,73% 22%,73% 100%,82% 100%,82% 0,100% 0,100% 100%,0 100%)}
+.batterie{width:22px;height:11px;border-radius:3px;background:var(--encre);box-shadow:3px 0 0 -1px #4a0d3180}
+.grille{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;padding:4px 14px}
+.app{display:grid;justify-items:center;gap:4px;font-size:12px;text-align:center;transition:scale .35s cubic-bezier(.2,1.6,.4,1)}
+.app span{width:min(12.5cqh,68px);aspect-ratio:1;border-radius:24%;background:var(--c) center/cover;display:grid;place-items:center;box-shadow:0 8px 16px #4a0d3147}
+.app figcaption{display:none}
+.app.actif{scale:1.22}
+.app svg,.dock svg{width:58%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock{display:flex;justify-content:space-around;margin:0 10px 10px;padding:9px 4px;border-radius:30px;background:#fff6}
+.dock span{width:min(8cqh,48px);aspect-ratio:1;border-radius:26%;background:var(--c);display:grid;place-items:center}
+.legende{position:absolute;width:min(24vw,240px);text-align:center;background:#fff;color:var(--encre);border-radius:18px;padding:8px 16px;font-size:clamp(13px,1.2vw,16px);line-height:1.3;translate:0 -50%;opacity:0;transform:translateX(var(--d));transition:opacity .4s,transform .55s cubic-bezier(.2,1.4,.4,1)}
+.legende b{display:block;font:400 clamp(18px,1.8vw,24px) Sniglet,sans-serif;color:var(--fonce)}
+.legende::after{content:"";position:absolute;top:50%;width:var(--l);height:2px;background:#fff;box-shadow:0 0 4px #4a0d3166}
+.legende.g{--d:-40px}.legende.g::after{left:100%}
+.legende.dr{--d:40px}.legende.dr::after{right:100%}
+.legende.vu{opacity:1;transform:none}
+@media(max-width:760px){#tel{top:47%;height:56vh;width:min(68vw,270px)}
+.legende{left:5vw!important;width:90vw;top:auto!important;bottom:3vh;translate:none;text-align:center;--d:0px;transform:translateY(30px)}
+.legende::after{display:none}.legende:not(.actif){opacity:0}.app{font-size:11px}}
+</style>
+<section id="competences" data-p>
+ <div class="colle">
+  <h2>Compétences</h2>
+  <div id="tel"><div class="etat"><b>9:41</b><span class="ilot"></span><span class="droite"><i class="reseau"></i><i class="batterie"></i></span></div><div class="grille"><figure class="app"><span style="--c:#7a1150" data-logo="InDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h3v6H8zM13 11h3M13 14h3M13 17h3"/></svg></span><figcaption>InDesign</figcaption></figure><figure class="app"><span style="--c:#c2247f" data-logo="Illustrator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 10-3 5H9l-3-5zM12 3v8M9 21h6"/><circle cx="12" cy="12.5" r="1.5"/></svg></span><figcaption>Illustrator</figcaption></figure><figure class="app"><span style="--c:#8b3fa8" data-logo="Adobe Express"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 3v5M15.500 5.500h5"/></svg></span><figcaption>Adobe Express</figcaption></figure><figure class="app"><span style="--c:#4a0d31" data-logo="CapCut"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8L20 18M8.500 16L20 6"/></svg></span><figcaption>CapCut</figcaption></figure><figure class="app"><span style="--c:#e8508f" data-logo="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20z"/></svg></span><figcaption>Instagram</figcaption></figure><figure class="app"><span style="--c:#2b0a22" data-logo="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><figcaption>TikTok</figcaption></figure><figure class="app"><span style="--c:#5b4bb7" data-logo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.500.800 4 2.700 4 5.500"/></svg></span><figcaption>LinkedIn</figcaption></figure><figure class="app"><span style="--c:#d9368b" data-logo="Photographie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></span><figcaption>Photographie</figcaption></figure></div><div class="dock"><span style="--c:#7a1150"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l3-1 2 5-2 1c1 3 3 5 6 6l1-2 5 2-1 3c-1 2-4 2-7 1C8 17 4 12 4 7z"/></svg></span><span style="--c:#c2247f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><span style="--c:#e8508f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span><span style="--c:#8b3fa8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></span></div></div>
+  <div id="legendes"></div>
+ </div>
+</section>
+
+<style>
+#projets{background:var(--clair);color:var(--fonce);padding:14vh 5vw 8vh}
+#projets>h2{font-size:clamp(46px,10vw,150px);margin-bottom:8vh}
+.projet{position:sticky;top:calc(90px + var(--i)*18px);min-height:min(68vh,600px);max-width:1100px;margin:0 auto 26vh;border-radius:32px;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:#fff;color:var(--encre);box-shadow:0 -10px 40px #4a0d3126;transform-origin:top center}
+.projet:nth-of-type(even){background:var(--rose)}
+.projet:last-of-type{margin-bottom:0}
+.projet h3{font-size:clamp(34px,5.5vw,76px);margin:14px 0}
+.date{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:6px 16px;font-size:14px}
+.projet .ph{aspect-ratio:4/3;border-radius:20px;font-size:16px;width:100%}
+.projet p{line-height:1.6}
+@media(max-width:700px){.projet{grid-template-columns:1fr;gap:18px;min-height:0}}
+footer{background:var(--encre);color:var(--clair);text-align:center;padding:16vh 16px 40px;overflow:hidden}
+footer h2{font-size:clamp(48px,11vw,170px)}
+footer img{margin:0 auto 20px;width:100px;filter:invert(1);opacity:.8}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px}
+.contacts div{border:2px solid var(--rose);border-radius:24px;padding:18px 28px;min-width:230px}
+.contacts b{display:block;font:400 26px Sniglet,sans-serif;margin-bottom:6px}
+footer>p{margin-top:60px;font-size:14px}
+</style>
+<section id="projets">
+ <h2 class="leve">Mes projets</h2>
+</section>
+<div class="ruban inv" data-m="1"><div></div></div>
+<footer id="contact"><img src="{{leaf}}" alt=""><h2 id="merci">Me contacter</h2>
+ <div class="contacts"><div><b>E-mail</b>à compléter</div><div><b>LinkedIn</b>à compléter</div><div><b>Instagram</b>à compléter</div></div>
+ <p>Clouet Louna · 2026</p></footer>
+
+<script>
+// Pour ajouter les photos : mettre ici les images (chemin ou data URI)
+const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"",sdis:"",voeux:"",cv:"",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
+// Logos officiels fournis par Louna (nom de l'application : image)
+const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","Illustrator":"{{logo_Illustrator}}","CapCut":"{{logo_CapCut}}","Instagram":"{{logo_Instagram}}","TikTok":"{{logo_TikTok}}","LinkedIn":"{{logo_LinkedIn}}","Photographie":"{{logo_Photo}}"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Dates et textes des projets à compléter ici
+const PROJETS=[['Com Monge','commonge','Visuel du projet'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
+$('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">Date à compléter</span><h3>${t}</h3><p>Description à compléter.</p></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
+const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
+function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
+ $$('.app').forEach((a,i)=>{const l=legendes[i],s=a.firstElementChild,w=l.offsetWidth,x=i%2?W/2+bord+34:x0-34-w;
+  l.style.left=x+'px';l.style.top=y0+10+a.offsetTop+s.offsetHeight/2+'px';
+  const ix=x0+10+a.offsetLeft+a.offsetWidth/2,demi=s.offsetWidth*.62;
+  l.style.setProperty('--l',Math.max(0,i%2?x-ix-demi:ix-demi-x-w)+'px')})}
+addEventListener('resize',place);document.fonts.ready.then(place);place();
+$$('[data-logo]').forEach(e=>{const u=LOGOS[e.dataset.logo];if(u){e.style.background=`url("${u}") center/contain no-repeat`;e.style.boxShadow='none';e.style.filter='drop-shadow(0 8px 8px #4a0d3147)';e.innerHTML=''}});
+$$('[data-photo]').forEach(e=>{const u=PHOTOS[e.dataset.photo];if(u){e.style.backgroundImage=`url("${u}")`;e.textContent=''}});
+const lettres=mots=>{let rang=0;return mots.map(m=>[...m].map(c=>`<i style="transition-delay:${rang++*60}ms">${c}</i>`).join('')).join('<b></b>')};
+$('#accueil h1').innerHTML=`<span class="t1">${lettres(['Portfolio'])}</span><span class="t2">${lettres(['Clouet','Louna'])}</span>`;
+$$('.ruban div').forEach(d=>d.textContent='Clouet Louna ✿ BTS communication ✿ '.repeat(6));
+const mono=$('#mono'),trait=mono.querySelector('path');
+const CL=trait.getAttribute('d');
+document.body.classList.add('pret');
+// le serpent : parcourt tout l'écran sans en sortir, puis écrit les initiales
+const ROUTE=[[-90,380],[-20,440,60,300,150,360],[240,420,320,300,420,360],[520,420,690,390,690,290],[690,170,620,60,560,70],[500,80,500,160,560,165],[620,170,640,40,500,25],[400,15,360,80,300,80],[240,80,200,15,100,25],[-40,40,-20,170,40,165],[100,160,100,80,40,70],[-20,60,-90,170,-90,290],[-90,380,60,420,170,360],[280,300,308,240,308,125]];
+let L=0,LCL=0,depart=0;
+// les deux moitiés du serpent (C et L) et ce qu'elles remplissent
+const moities=$$('#mono>.b'),encres=$$('#mono .m');
+function morceau(e,de,a){const n=e.getTotalLength();e.style.visibility=a-de>.001?'':'hidden';
+ e.style.strokeDasharray=`${(a-de)*n} ${n*2}`;e.style.strokeDashoffset=-de*n}
+function prepare(){
+ // la route s'adapte à la taille de l'écran ; l'arrivée reste sur les initiales
+ const unite=Math.min(innerWidth*.94,940)/600,
+  kx=innerWidth/2/unite*.86/390,ky=Math.min(1.9,innerHeight/2/unite*.78/230);
+ const pts=ROUTE.map((seg,n)=>seg.map((v,i)=>n===ROUTE.length-1&&i>=2?v:Math.round(i%2?200+(v-200)*ky:300+(v-300)*kx)));
+ const debut=k=>'M'+pts[0].join(' ')+pts.slice(1,k).map(p=>'C'+p.join(' ')).join('');
+ trait.setAttribute('d',CL);LCL=trait.getTotalLength();
+ trait.setAttribute('d',debut(4));depart=trait.getTotalLength();
+ trait.setAttribute('d',debut(pts.length));L=trait.getTotalLength();
+}
+prepare();addEventListener('resize',prepare);
+const lim=v=>Math.min(1,Math.max(0,v)),doux=v=>v*v*(3-2*v);
+const prog=e=>{const r=e.getBoundingClientRect();return lim(-r.top/(r.height-innerHeight))};
+let y=scrollY;
+function image(){
+ y+=(scrollY-y)*(calme?1:.09); if(Math.abs(scrollY-y)<.5)y=scrollY;
+ const retard=scrollY-y, W=innerWidth,H=innerHeight;
+ // progression lissée de chaque section épinglée
+ const p=id=>{const e=$(id),r=e.getBoundingClientRect();return lim((-r.top-retard)/(r.height-H))};
+ $('#barre').style.transform=`scaleX(${y/(document.body.scrollHeight-H)||0})`;
+ const a=p('#accueil'),dessin=calme?1:lim(a/.34),ech=doux(lim((a-.38)/.14)),q=doux(lim((a-.58)/.14)),z=lim((a-.78)/.22),titre=$('#accueil h1');
+ // le point avance le long du trait en suivant le défilement
+ const tete=depart+(L-depart)*lim(dessin/.65),sep=lim((dessin-.65)/.35);
+ let queue=Math.max(0,tete-LCL*.9); queue+=(L-queue)*lim(sep/.45);
+ trait.style.visibility=tete-queue>.5?'':'hidden';
+ trait.style.strokeDasharray=`${tete-queue} ${L*2}`;
+ trait.style.strokeDashoffset=-queue;
+ moities.forEach(e=>morceau(e,lim((sep-.5)/.5),lim(sep/.85)));
+ encres.forEach(e=>morceau(e,0,lim((sep-.08)/.86)));
+ mono.classList.toggle('range',a>.58||$('#accueil').getBoundingClientRect().bottom<H);
+ document.body.classList.toggle('nomme',a>.54);
+ // Portfolio monte et sort de l'écran, Clouet Louna prend sa place
+ const t1=$('#accueil h1 .t1'),t2=$('#accueil h1 .t2');
+ t1.style.transform=`translateY(${-ech*H*.75}px)`;t1.style.opacity=1-lim((ech-.6)/.4);
+ t2.style.transform=`translateY(${(1-ech)*H*.22}px)`;t2.style.opacity=lim((ech-.35)/.65);
+ const centre=H*.5-(titre.offsetTop+titre.offsetHeight/2);
+ titre.style.transform=`translateY(${(1-q)*centre+z*H*.28}px) scale(${1+doux(z)*1.6})`;
+ titre.style.opacity=1-lim((z-.55)*2.5);
+ $$('.flot').forEach(e=>{e.style.transform=`translateY(${(1-q)*H*.9+z*H*e.dataset.v}px) rotate(${+e.dataset.r*(1+z*1.5)}deg)`;e.style.opacity=lim(q*2)});
+ // À propos : le défilement devient horizontal, avec un temps d'arrêt sur chaque écran
+ const moi=$('#moi'),colle=moi.querySelector('.colle'),pans=$$('.pan'),large=colle.clientWidth;
+ const av=p('#moi')*(pans.length-1),n=Math.min(pans.length-2,Math.floor(av));
+ const pos=calme?av:n+doux(lim((av-n-.2)/.6));
+ moi.querySelector('.piste').style.transform=`translateX(${-pos*large}px)`;
+ colle.style.setProperty('--t',lim((pos-.2)/.7));
+ const haut=moi.getBoundingClientRect();
+ mono.classList.toggle('sombre',pos<.5&&haut.top<40&&haut.bottom>60);
+ pans.forEach((pan,i)=>{const d=(i-pos)*large;
+  pan.querySelectorAll('[data-v]').forEach(e=>e.style.translate=`${d*e.dataset.v}px 0`);
+});
+ $$('.tourne').forEach(e=>e.style.rotate=y*.12+'deg');
+ const f=p('#formation'),t=lim((f-.05)/.75);
+ $$('.etape').forEach((e,i)=>e.classList.toggle('vu',calme||t>=i*.45&&$('#formation').getBoundingClientRect().top<H*.6));
+ $('#avion').style.left=lim(t/.9)*100+'%';
+ const k=p('#competences'),e=doux(lim(k*7));
+ $('#tel').style.transform=`translate(-50%,-50%) perspective(1000px) rotateY(${(1-e)*75}deg) rotate(${-11+e*11}deg) scale(${.7+e*.3})`;
+ const actif=k<.16?-1:Math.min(7,Math.floor((k-.16)/.095));
+ $$('.app').forEach((b,i)=>{b.classList.toggle('actif',i===actif&&k<.95);legendes[i].classList.toggle('actif',i===actif);legendes[i].classList.toggle('vu',i<=actif)});
+ $$('.ruban').forEach(r=>{const d=r.firstChild,l=d.scrollWidth/6;d.style.transform=`translateX(${-l*2-((y*.35*r.dataset.m)%l)}px)`});
+ const cartes=$$('.projet');cartes.forEach((c,i)=>{const s=cartes[i+1],q=s?lim(1-(s.getBoundingClientRect().top-c.getBoundingClientRect().top)/(H*.6)):0;c.style.scale=1-q*.06});
+ $$('.leve,#merci').forEach(h=>{const q=doux(lim((H-h.getBoundingClientRect().top)/(H*.3)));h.style.transform=`translateY(${(1-q)*90}px) skewY(${(1-q)*7}deg)`});
+ requestAnimationFrame(image);
+}
+image();
+</script>
+</body>
+</html>
