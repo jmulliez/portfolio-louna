@@ -69,6 +69,11 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 </style>
 <section id="accueil" data-p>
  <div class="colle">
+  <div id="viseur" aria-hidden="true">
+   <img src="{{hibiscus}}" alt="" class="tourne v-fleur v1"><img src="{{sakura}}" alt="" class="tourne v-fleur v2">
+   <i class="coin c1"></i><i class="coin c2"></i><i class="coin c3"></i><i class="coin c4"></i>
+   <span class="rec">REC</span><span class="reglages">1/125 · f2.8 · ISO 200</span>
+  </div>
   <h1 aria-label="Portfolio, Clouet Louna"></h1>
   <div class="flot pellicule" data-v="-.9" data-r="-24" style="left:7vw;top:35%"><div class="ph" data-photo="p1">photo 1</div><div class="ph" data-photo="p2">photo 2</div><div class="ph" data-photo="p3">photo 3</div></div>
   <div class="flot pellicule" data-v="-1.35" data-r="-8" style="left:19vw;top:46%"><div class="ph" data-photo="p4">photo 4</div><div class="ph" data-photo="p5">photo 5</div><div class="ph" data-photo="p6">photo 6</div></div>
@@ -95,6 +100,27 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 .pan h3{font:400 clamp(40px,min(7vw,11vh),104px)/1 Simonetta,serif;color:var(--fonce);text-transform:none}
 .p-qualites{overflow:hidden}
 #mono.sombre .lettres{fill:var(--rose);stroke:var(--rose)}
+#viseur{position:absolute;inset:0;pointer-events:none;color:#fff}
+#viseur .coin{position:absolute;width:70px;height:70px;border:solid #fff;border-width:0}
+.c1{left:28px;top:28px;border-top-width:4px!important;border-left-width:4px!important}
+.c2{right:28px;top:28px;border-top-width:4px!important;border-right-width:4px!important}
+.c3{left:28px;bottom:28px;border-bottom-width:4px!important;border-left-width:4px!important}
+.c4{right:28px;bottom:28px;border-bottom-width:4px!important;border-right-width:4px!important}
+.rec,.reglages{position:absolute;font:700 17px Quicksand,sans-serif;letter-spacing:.2em}
+.rec{left:54px;top:52px;display:flex;gap:10px;align-items:center}
+.rec::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--fonce);box-shadow:0 0 0 3px #fff;animation:rec 1.4s steps(2,jump-none) infinite}
+@keyframes rec{50%{opacity:.25}}
+.reglages{right:54px;bottom:52px;font-size:15px}
+.v-fleur{position:absolute}
+.v1{right:-60px;top:-60px;width:clamp(150px,20vw,290px)}
+.v2{left:-30px;bottom:-30px;width:clamp(120px,15vw,220px)}
+#accueil h1 .t1{position:relative}
+.sous{position:absolute;left:50%;top:100%;translate:-50% 0;font:700 clamp(11px,1.45vw,20px) Quicksand,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--encre);white-space:nowrap;transition:opacity .4s}
+.net{position:absolute;inset:-4px -22px;--c:linear-gradient(#ffffffb0,#ffffffb0);background:var(--c) 0 0/34px 2px,var(--c) 0 0/2px 34px,var(--c) 100% 0/34px 2px,var(--c) 100% 0/2px 34px,var(--c) 0 100%/34px 2px,var(--c) 0 100%/2px 34px,var(--c) 100% 100%/34px 2px,var(--c) 100% 100%/2px 34px;background-repeat:no-repeat;animation:net 1.2s .7s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .4s}
+@keyframes net{from{opacity:0;transform:scale(1.18)}}
+@media(max-width:600px){#viseur .coin{width:36px;height:36px}.c1,.c2{top:14px!important}.c3,.c4{bottom:14px!important}.c1,.c3{left:14px!important}.c2,.c4{right:14px!important}
+.rec{left:28px;top:28px;font-size:12px}.reglages{right:28px;bottom:30px;font-size:10px}.sous{letter-spacing:.14em;margin-top:8px}.net{inset:-6px -12px}
+.v1{right:-40px;top:-30px;width:140px}.v2{width:100px}}
 .p-qui{display:flex;align-items:center;justify-content:center;gap:7vw;padding:70px 6vw 20px}
 .polaroid{background:#fff;padding:14px 14px 40px;box-shadow:0 30px 60px #4a0d3140;rotate:-4deg;flex:none}
 .polaroid div{height:min(68vh,44vw);aspect-ratio:3/5;background:var(--rose);overflow:hidden;position:relative}
@@ -301,6 +327,7 @@ $$('[data-logo]').forEach(e=>{const u=LOGOS[e.dataset.logo];if(u){e.style.backgr
 $$('[data-photo]').forEach(e=>{const u=PHOTOS[e.dataset.photo];if(u){e.style.backgroundImage=`url("${u}")`;e.textContent=''}});
 const lettres=mots=>{let rang=0;return mots.map(m=>[...m].map(c=>`<i style="transition-delay:${rang++*60}ms">${c}</i>`).join('')).join('<b></b>')};
 $('#accueil h1').innerHTML=`<span class="t1">${lettres(['Portfolio'])}</span><span class="t2">${lettres(['Clouet','Louna'])}</span>`;
+$('#accueil h1 .t1').insertAdjacentHTML('beforeend','<span class="net" aria-hidden="true"></span><span class="sous">BTS Communication · 2026–2028</span>');
 $$('.ruban div').forEach(d=>d.textContent='Clouet Louna ✿ BTS communication ✿ '.repeat(6));
 const mono=$('#mono'),trait=mono.querySelector('path');
 const CL=trait.getAttribute('d');
@@ -353,6 +380,9 @@ function image(){
  const t1=$('#accueil h1 .t1'),t2=$('#accueil h1 .t2');
  t1.style.transform=`translateY(${-ech*H*.75}px)`;t1.style.opacity=1-lim((ech-.6)/.4);
  t2.style.transform=`translateY(${(1-ech)*H*.22}px)`;t2.style.opacity=lim((ech-.35)/.65);
+ // le viseur s'efface quand « Portfolio » s'en va ; le sous-titre avant que les initiales passent dessous
+ $('#viseur').style.opacity=1-lim(ech*1.6);
+ $$('.sous,.net').forEach(e=>e.style.opacity=dessin>.66?0:'');
  const centre=H*.5-(titre.offsetTop+titre.offsetHeight/2);
  titre.style.transform=`translateY(${(1-q)*centre+z*H*.28}px) scale(${1+doux(z)*1.6})`;
  titre.style.opacity=1-lim((z-.55)*2.5);
