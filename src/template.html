@@ -329,6 +329,13 @@ footer>p{margin-top:32px;font-size:13px;opacity:.7}
 .envois button{flex:1 1 200px;padding:13px;border-radius:99px;border:2px solid #c2247f;background:none}
 #courriel .envois .principal{background:#c2247f;color:#fff}
 #courriel .aide{font-size:13px}
+.envois[hidden],#succes[hidden]{display:none}
+#courriel #envoyer:disabled{opacity:.6;cursor:wait}
+#etatMail:empty{display:none}#etatMail{color:#a3124f}
+#succes{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:30px;text-align:center;background:#ffd1ed}
+#succes span{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#c2247f;color:#fff;font-size:40px;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+#succes b{font:400 28px Simonetta,serif}
+@keyframes pop{from{scale:0}}
 #courriel #copier{background:none;border:0;padding:0;text-decoration:underline}
 </style>
 <footer id="contact"><img src="{{leaf}}" alt=""><h2 id="merci">Me contacter</h2>
@@ -347,10 +354,15 @@ footer>p{margin-top:32px;font-size:13px;opacity:.7}
   <h3 id="titreMail">Écrire un message</h3>
   <p class="dest">À : <b>mulliezjoseph5@gmail.com</b></p>
   <label>Votre nom<input name="nom" required autocomplete="name"></label>
+  <label>Votre e-mail<input name="email" type="email" required autocomplete="email"></label>
   <label>Objet<input name="objet" required></label>
   <label>Message<textarea name="message" rows="5" required></textarea></label>
-  <div class="envois"><button value="appli" class="principal">Envoyer avec ma messagerie</button><button value="gmail">Envoyer avec Gmail</button></div>
-  <p class="aide">Votre messagerie s’ouvre avec le message prêt : il ne reste qu’à l’envoyer. <button type="button" id="copier">Copier l’adresse</button></p>
+  <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+  <div class="envois"><button value="direct" class="principal" id="envoyer">Envoyer</button></div>
+  <p id="etatMail" role="status"></p>
+  <div class="envois secours" hidden><button value="appli">Envoyer avec ma messagerie</button><button value="gmail">Envoyer avec Gmail</button></div>
+  <p class="aide">Vous pouvez aussi <button type="button" id="copier">copier l’adresse</button>.</p>
+  <div id="succes" hidden><span aria-hidden="true">✓</span><b>Message envoyé !</b>Merci, une réponse vous parviendra par e-mail.</div>
  </form>
 </dialog>
 
@@ -380,10 +392,25 @@ const DEST='mulliezjoseph5@gmail.com',boite=$('#courriel');
 $('#ouvreMail').onclick=()=>boite.showModal();
 boite.querySelector('.fermer').onclick=()=>boite.close();
 boite.addEventListener('click',e=>{if(e.target===boite)boite.close()});
-$('#formMail').addEventListener('submit',e=>{e.preventDefault();
- const f=e.target.elements,c=encodeURIComponent,objet=c(f.objet.value),corps=c(f.message.value+'\r\n\r\n'+f.nom.value);
- if(e.submitter&&e.submitter.value==='gmail')open(`https://mail.google.com/mail/?view=cm&fs=1&to=${DEST}&su=${objet}&body=${corps}`,'_blank','noopener');
- else location.href=`mailto:${DEST}?subject=${objet}&body=${corps}`});
+// envoi direct par FormSubmit (l'adresse doit être activée une fois, via l'e-mail reçu au premier envoi)
+let fermeture;
+boite.addEventListener('close',()=>{clearTimeout(fermeture);$('#succes').hidden=true;$('#etatMail').textContent=''});
+$('#formMail').addEventListener('submit',async e=>{e.preventDefault();
+ const form=e.target,f=form.elements,choix=e.submitter?e.submitter.value:'direct';
+ if(choix!=='direct'){const c=encodeURIComponent,objet=c(f.objet.value),corps=c(f.message.value+'\r\n\r\n'+f.nom.value+' ('+f.email.value+')');
+  if(choix==='gmail')open(`https://mail.google.com/mail/?view=cm&fs=1&to=${DEST}&su=${objet}&body=${corps}`,'_blank','noopener');
+  else location.href=`mailto:${DEST}?subject=${objet}&body=${corps}`;return}
+ const bouton=$('#envoyer'),etat=$('#etatMail');
+ bouton.disabled=true;bouton.textContent='Envoi en cours…';etat.textContent='';
+ try{const stop=new AbortController();setTimeout(()=>stop.abort(),15000);
+  const r=await fetch('https://formsubmit.co/ajax/'+DEST,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({nom:f.nom.value,email:f.email.value,objet:f.objet.value,message:f.message.value,_subject:'Portfolio – '+f.objet.value,_honey:f._honey.value})});
+  const d=await r.json();
+  if(!r.ok||String(d.success)!=='true')throw new Error(d.message);
+  form.reset();$('#succes').hidden=false;form.parentElement.scrollTop=0;fermeture=setTimeout(()=>boite.close(),3000)}
+ catch(err){etat.textContent='Le message n’est pas parti. Réessayez, ou utilisez une des options ci-dessous.';
+  console.warn(err);form.querySelector('.secours').hidden=false}
+ bouton.disabled=false;bouton.textContent='Envoyer'});
 $('#copier').onclick=e=>{const b=e.target;(navigator.clipboard?navigator.clipboard.writeText(DEST):Promise.reject()).then(()=>b.textContent='Adresse copiée ✓',()=>b.textContent=DEST)};
 $$('.ruban div').forEach(d=>d.textContent='Clouet Louna ✿ BTS communication ✿ '.repeat(6));
 const mono=$('#mono'),trait=mono.querySelector('path');
