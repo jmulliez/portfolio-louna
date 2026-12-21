@@ -270,9 +270,11 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 .legende.g{--d:-40px}.legende.g::after{left:100%}
 .legende.dr{--d:40px}.legende.dr::after{right:100%}
 .legende.vu{opacity:1;transform:none}
-@media(max-width:760px){#tel{top:47%;height:56vh;width:min(68vw,270px)}
-.legende{left:5vw!important;width:90vw;top:auto!important;bottom:3vh;translate:none;text-align:center;--d:0px;transform:translateY(30px)}
-.legende::after{display:none}.legende:not(.actif){opacity:0}.app{font-size:11px}}
+@media(max-width:760px){#tel{top:56%;height:min(60vh,520px);width:min(46vw,240px);border-width:7px;border-radius:38px}
+.legende{width:calc(27vw - 14px);padding:6px 3px;border-radius:12px;--d:-14px}
+.legende.dr{--d:14px}.legende b{font-size:clamp(12px,3.4vw,17px)}
+.legende.actif{background:var(--fonce)}.legende.actif b{color:#fff}
+.grille{padding:4px 6px}.dock{margin:0 6px 8px}.etat{padding:8px 12px 0;font-size:11px}.app.actif{scale:1.15}}
 </style>
 <section id="competences" data-p>
  <div class="colle">
@@ -321,7 +323,7 @@ const PROJETS=[['Com Monge','commonge','Visuel du projet'],['SDIS','sdis','Visue
 $('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">Date à compléter</span><h3>${t}</h3><p>Description à compléter.</p></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
- $$('.app').forEach((a,i)=>{const l=legendes[i],s=a.firstElementChild,w=l.offsetWidth,x=i%2?W/2+bord+34:x0-34-w;
+ $$('.app').forEach((a,i)=>{const l=legendes[i],s=a.firstElementChild,w=l.offsetWidth,e=W<=760?8:34,x=i%2?W/2+bord+e:x0-e-w;
   l.style.left=x+'px';l.style.top=y0+10+a.offsetTop+s.offsetHeight/2+'px';
   const ix=x0+10+a.offsetLeft+a.offsetWidth/2,demi=s.offsetWidth*.62;
   l.style.setProperty('--l',Math.max(0,i%2?x-ix-demi:ix-demi-x-w)+'px')})}
