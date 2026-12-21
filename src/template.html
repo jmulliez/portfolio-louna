@@ -298,7 +298,15 @@ footer img{margin:0 auto 20px;width:100px;filter:invert(1);opacity:.8}
 .contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px}
 .contacts div{border:2px solid var(--rose);border-radius:24px;padding:18px 28px;min-width:230px}
 .contacts b{display:block;font:400 26px Sniglet,sans-serif;margin-bottom:6px}
-footer>p{margin-top:60px;font-size:14px;line-height:1.9}
+.credits{max-width:722px;margin:72px auto 0;border-top:1px solid #ff90d666;padding-top:36px}
+.credits h3{font:700 13px Quicksand,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin:0 0 24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qui{display:grid;justify-items:center;align-content:start;gap:8px;padding:26px 18px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff1f;font-size:14px;line-height:1.5}
+.qui .mono{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--fonce);color:#fff;font:400 26px Simonetta,serif;margin-bottom:6px}
+.qui .role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.qui b{font:400 28px Simonetta,serif}
+@media(max-width:600px){.duo{grid-template-columns:1fr}.credits{margin-top:56px}}
+footer>p{margin-top:32px;font-size:13px;opacity:.7}
 </style>
 <section id="projets">
  <h2 class="leve">Mes projets</h2>
@@ -306,7 +314,14 @@ footer>p{margin-top:60px;font-size:14px;line-height:1.9}
 <div class="ruban inv" data-m="1"><div></div></div>
 <footer id="contact"><img src="{{leaf}}" alt=""><h2 id="merci">Me contacter</h2>
  <div class="contacts"><div><b>E-mail</b>à compléter</div><div><b>LinkedIn</b>à compléter</div><div><b>Instagram</b>à compléter</div></div>
- <p>Portfolio imaginé et designé par <b>Louna Clouet</b><br>Développé par <b>Joseph Mulliez</b><br>2026</p></footer>
+ <aside class="credits" aria-label="Crédits">
+  <h3>Derrière ce portfolio</h3>
+  <div class="duo">
+   <div class="qui"><span class="mono" aria-hidden="true">CL</span><span class="role">Conception &amp; design</span><b>Louna Clouet</b><span>Étudiante en BTS Communication</span></div>
+   <div class="qui"><span class="mono" aria-hidden="true">JM</span><span class="role">Développement web</span><b>Joseph Mulliez</b><span>Élève ingénieur en informatique et électronique</span></div>
+  </div>
+ </aside>
+ <p>© 2026 Louna Clouet · Joseph Mulliez</p></footer>
 
 <script>
 // Pour ajouter les photos : mettre ici les images (chemin ou data URI)
