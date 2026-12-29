@@ -308,7 +308,7 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 .tuile.page{background:#ffd1ed;color:#4a0d31;display:grid;place-content:center;justify-items:center;gap:30px;font:400 120px Simonetta,serif}
 .tuile.page i{width:640px;height:330px;border-radius:30px;background:#ff90d6 center/cover}
 #detail{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;border:0;padding:0;overflow:auto;background:#ffd1ed;color:#4a0d31;font:700 16px Quicksand,sans-serif;line-height:1.6}
-#detail[open]{animation:voile .35s ease}
+#detail[open]{animation:voile .15s ease}
 #detail .dedans{max-width:980px;margin:0 auto;padding:24px 5vw 70px}
 #detail .retour{position:sticky;top:14px;font:700 14px Quicksand,sans-serif;color:#fff;background:#4a0d31;border:0;border-radius:99px;padding:11px 20px;cursor:pointer}
 #detail h2{font:400 clamp(44px,9vw,104px) Simonetta,serif;margin:26px 0 4px;line-height:1.05}
@@ -494,14 +494,14 @@ function scene(){const [titre,cle]=PROJETS[projet],W=innerWidth,H=innerHeight,co
  const vue=(cx,cy,e,a)=>`translate(${W/2}px,${H/2}px) scale(${e}) rotateX(${a}deg) translate(${-cx}px,${-cy}px)`,
   plein=Math.max(W/L,H/T),loin=Math.min(W*.82/large,H*.7/haut),centre=p=>[p[0]+L/2,p[1]+T/2];
  return [{transform:vue(...centre(pos(4)),plein,0),easing:'cubic-bezier(.6,0,.3,1)'},
-  {transform:vue(large/2,haut*.56,loin,28),offset:.4},
-  {transform:vue(large/2,haut*.57,loin*1.06,24),offset:.56,easing:'cubic-bezier(.7,0,.25,1)'},
+  {transform:vue(large/2,haut*.56,loin,28),offset:.44},
+  {transform:vue(large/2,haut*.57,loin*1.06,24),offset:.54,easing:'cubic-bezier(.7,0,.25,1)'},
   {transform:vue(...centre(cible),plein,0)}]}
 function survol(retour){return new Promise(fin=>{
  if(calme||!monde.animate)return fin();
  const images=scene();vol.hidden=false;
- vol.animate([{opacity:0},{opacity:1}],{duration:200});
- enVol=monde.animate(images,{duration:retour?2200:2900,direction:retour?'reverse':'normal',fill:'both'});
+ vol.animate([{opacity:0},{opacity:1}],{duration:100});
+ enVol=monde.animate(images,{duration:retour?800:1000,direction:retour?'reverse':'normal',fill:'both'});
  enVol.onfinish=fin})}
 function ranger(){vol.hidden=true;if(enVol)enVol.cancel();enVol=null}
 vol.onclick=()=>enVol&&enVol.finish(); // un clic passe l'animation
