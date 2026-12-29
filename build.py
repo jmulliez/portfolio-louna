@@ -13,10 +13,6 @@ for famille, poids, fichier in [("Sniglet", 400, "sniglet-latin-400-normal"),
                                 ("Simonetta", 400, "simonetta-latin-400-normal")]:
     css += f"@font-face{{font-family:{famille};font-weight:{poids};src:url({data(f'fonts/{fichier}.woff2', 'font/woff2')})}}\n"
 
-def image(nom):
-    jpg = f"assets/{nom}.jpg"
-    return data(jpg, "image/jpeg") if (racine / jpg).exists() else data(f"assets/{nom}.png", "image/png")
-
 html = (racine / "src/template.html").read_text(encoding="utf-8").replace("/*FONTS*/", css)
-html = re.sub(r"\{\{(\w+)\}\}", lambda m: image(m[1]), html)
+html = re.sub(r"\{\{(\w+)\}\}", lambda m: data(f"assets/{m[1]}.png", "image/png"), html)
 (racine / "index.html").write_text(html, encoding="utf-8")
