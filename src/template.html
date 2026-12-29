@@ -463,7 +463,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <article id="projet-sdis" class="pageProjet" hidden aria-labelledby="titre-sdis">
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-sdis" tabindex="-1">SDIS 08</h2>
- <p class="sousTitre">Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08 · date à compléter</p>
+ <p class="sousTitre">Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08 · septembre – décembre 2026</p>
  <div class="stages" style="margin-top:26px">
   <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
   <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
@@ -519,7 +519,7 @@ const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
-const PROJETS=[['SDIS 08','sdis','Visuel du projet',undefined,'Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici'],['Carte de vœux','voeux','La carte de vœux']];
+const PROJETS=[['SDIS 08','sdis','Visuel du projet','Sept. – déc. 2026','Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici'],['Carte de vœux','voeux','La carte de vœux']];
 $('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v,d='Date à compléter',x='Description à compléter.'],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">${d}</span><h3>${t}</h3><p>${x}</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
