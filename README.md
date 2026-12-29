@@ -21,7 +21,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
 | Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone ; un bouton « Voir mes stages » par formation |
 | Compétences | Un téléphone avec les applications et leurs noms |
-| Projets | Com Monge, SDIS, carte de vœux, CV vidéo |
+| Projets | Vignettes des quatre projets ; « Voir le détail » survole tout le site puis plonge vers la page du projet |
 | Contact | Formulaire d'e-mail, LinkedIn, Instagram, crédits |
 
 Un menu apparaît à partir de « À propos » et surligne la section en cours.
@@ -36,9 +36,10 @@ Ouvrir `index.html` dans un navigateur. Le fichier est autonome : images, police
 .
 ├── index.html          Site généré (ne pas modifier à la main)
 ├── build.py            Génère index.html
+├── apercus.py          Refait les vignettes du survol
 ├── src/
 │   └── template.html   Source : HTML, CSS, JavaScript
-├── assets/             Images au format PNG
+├── assets/             Images (PNG, JPG)
 └── fonts/              Polices au format WOFF2
 ```
 
@@ -71,10 +72,15 @@ Compresser les grandes photos avant de les ajouter : elles sont intégrées dans
 
 Dans `src/template.html`, chaque formation a sa fenêtre : `<dialog id="stages-assp">` et `<dialog id="stages-bts">`. Chaque stage est une carte `<article class="stage">`. Copier une carte pour en ajouter une, la supprimer pour en retirer, puis lancer `python3 build.py`.
 
+### Projets et survol
+
+- La page de détail est `<dialog id="detail">` : contexte, rôle, résultat et images, pour l'instant communs aux quatre projets.
+- Les vignettes du survol sont des captures du site (`assets/apercu_*.jpg`). Après un changement visuel important, les refaire avec `python3 apercus.py` (Playwright et Pillow requis), puis relancer `python3 build.py`.
+
 ### Modifier les textes
 
 - **Textes des sections** : directement dans le HTML de `src/template.html`.
-- **Projets** : liste `const PROJETS` pour les titres. La date et la description sont dans le modèle juste en dessous, commun aux quatre projets ; ajouter des champs à la liste pour les différencier.
+- **Projets** : liste `const PROJETS` pour les titres. La date et le texte sont communs aux quatre projets pour l'instant ; ajouter des champs à la liste pour les différencier.
 - **Adresse de réception des e-mails** : `const DEST`, ainsi que l'adresse affichée dans le formulaire (`<dialog id="courriel">`).
 
 ## Formulaire de contact
