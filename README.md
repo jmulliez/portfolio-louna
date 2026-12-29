@@ -70,6 +70,8 @@ Le visuel de la carte SDIS 08 est `assets/logosdis.jpg`.
 
 La vidéo du CV est `cv.mp4`, à garder à côté de `index.html` (affiche : `assets/cvposter.jpg`).
 
+La page Carte de vœux utilise `assets/voeux1.jpg` (croquis) et `voeux2.jpg` (moodboard).
+
 Les pages du dossier Com Monge sont les fichiers `assets/monge1.jpg` à `monge6.jpg`.
 
 Compresser les grandes photos avant de les ajouter : elles sont intégrées dans `index.html` et l'alourdissent.

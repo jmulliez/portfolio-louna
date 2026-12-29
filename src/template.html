@@ -395,6 +395,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 .dossier{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;width:min(1200px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}@media(max-width:700px){.dossier{grid-template-columns:1fr}}.dossier figure{margin:0}.dossier img{display:block;width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 14px 30px #4a0d3126}.dossier figcaption{margin-top:8px;text-align:center;font:400 22px Simonetta,serif}
 .film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:26px;border-radius:18px;background:#000;box-shadow:0 14px 30px #4a0d3126}
 [data-photo="cv"]{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;background-color:#fefce8!important}
+[data-photo="voeux"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#fff!important}
 [data-photo="sdis"]{background-size:min(82%,420px) auto!important;background-repeat:no-repeat!important;background-color:#fff!important}
 @keyframes arrive{from{opacity:0;transform:translateX(60px)}}
 </style>
@@ -479,12 +480,16 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <article id="projet-voeux" class="pageProjet" hidden aria-labelledby="titre-voeux">
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-voeux" tabindex="-1">Carte de vœux</h2>
- <p class="sousTitre">Date à compléter</p>
- <div class="ph grand" data-photo="voeux">La carte de vœux</div>
- <div class="stages">
-  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
+ <p class="sousTitre">Carte de vœux 2027 du lycée Sévigné · date à compléter</p>
+ <div class="stages" style="margin-top:26px">
+  <article class="stage"><h4>Le message</h4><p>« 2027, une année pour aller encore plus loin ensemble »</p></article>
+  <article class="stage"><h4>Les couleurs</h4><p>Le bleu et l’orange du lycée, sur un fond beige.</p></article>
   <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
-  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ </div>
+ <h3 class="titreFrise">De l’idée au croquis</h3>
+ <div class="dossier" style="align-items:center">
+  <figure><img src="{{voeux2}}" alt="Moodboard : feux d’artifice, palette de couleurs, typographie et photo du lycée" loading="lazy"><figcaption>Le moodboard</figcaption></figure>
+  <figure><img src="{{voeux1}}" alt="Croquis de la carte : les chiffres de 2027, le lycée Sévigné et des feux d’artifice" loading="lazy"><figcaption>Le croquis</figcaption></figure>
  </div>
 </article>
 <article id="projet-cv" class="pageProjet" hidden aria-labelledby="titre-cv">
@@ -513,13 +518,13 @@ body.surPage>*:not(.pageProjet){display:none!important}
 
 <script>
 // Pour ajouter les photos : mettre ici les images (chemin ou data URI)
-const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"{{monge1}}",sdis:"{{logosdis}}",voeux:"",cv:"{{cvposter}}",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
+const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"{{monge1}}",sdis:"{{logosdis}}",voeux:"{{voeux1}}",cv:"{{cvposter}}",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
 // Logos officiels fournis par Louna (nom de l'application : image)
 const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","Illustrator":"{{logo_Illustrator}}","CapCut":"{{logo_CapCut}}","Instagram":"{{logo_Instagram}}","TikTok":"{{logo_TikTok}}","LinkedIn":"{{logo_LinkedIn}}","Photographie":"{{logo_Photo}}"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
-const PROJETS=[['SDIS 08','sdis','Visuel du projet','Sept. – déc. 2026','Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici'],['Carte de vœux','voeux','La carte de vœux']];
+const PROJETS=[['SDIS 08','sdis','Visuel du projet','Sept. – déc. 2026','Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici'],['Carte de vœux','voeux','La carte de vœux',undefined,'Carte de vœux 2027 pour le lycée Sévigné.']];
 $('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v,d='Date à compléter',x='Description à compléter.'],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">${d}</span><h3>${t}</h3><p>${x}</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
