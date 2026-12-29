@@ -392,7 +392,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 .chrono b{font:400 22px Simonetta,serif}.chrono small{font-size:13px;color:#c2247f;margin-top:-10px}
 @media(max-width:700px){.chrono{grid-template-columns:1fr;gap:34px}.chrono .affiche{max-width:280px}.chrono li:not(:last-child)::after{top:auto;bottom:-30px;left:50%;width:0;height:24px;border-top:0;border-left:3px dashed #c2247f}}
 [data-photo="commonge"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#1f2547!important}
-.dossier{display:grid;gap:26px}.dossier figure{margin:0}.dossier img{display:block;width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 14px 30px #4a0d3126}.dossier figcaption{margin-top:8px;text-align:center;font:400 22px Simonetta,serif}
+.dossier{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;width:min(1200px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}@media(max-width:700px){.dossier{grid-template-columns:1fr}}.dossier figure{margin:0}.dossier img{display:block;width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 14px 30px #4a0d3126}.dossier figcaption{margin-top:8px;text-align:center;font:400 22px Simonetta,serif}
 [data-photo="sdis"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#fff!important}
 @keyframes arrive{from{opacity:0;transform:translateX(60px)}}
 </style>
