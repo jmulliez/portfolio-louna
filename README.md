@@ -17,7 +17,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 
 | Section | Ce qu'on y voit |
 |---|---|
-| Accueil | « Portfolio » dans un viseur photo ; au défilement, un trait serpente puis forme les initiales **CL**, et « Clouet Louna » remplace « Portfolio » |
+| Accueil | « Portfolio » entouré de fleurs ; au défilement, un trait serpente puis forme les initiales **CL**, et « Clouet Louna » remplace « Portfolio » |
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
 | Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone ; un bouton « Voir mes stages » par formation |
 | Compétences | Un téléphone avec les applications et leurs noms |
@@ -62,7 +62,6 @@ Prérequis : Python 3, sans bibliothèque à installer.
 | Clé | Emplacement |
 |---|---|
 | `voile`, `auto`, `biathlon`, `cuisine`, `lecture` | Cartes des passions |
-| `p1` à `p6` | Pellicules de l'accueil |
 | `commonge`, `sdis`, `voeux`, `cv` | Visuels des projets |
 | `aff1` à `aff4` | Frise des affiches SDIS |
 
