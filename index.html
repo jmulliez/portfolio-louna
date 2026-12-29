@@ -483,7 +483,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <article id="projet-voeux" class="pageProjet" hidden aria-labelledby="titre-voeux">
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-voeux" tabindex="-1">Carte de vœux</h2>
- <p class="sousTitre">Carte de vœux 2027 du lycée Sévigné · date à compléter</p>
+ <p class="sousTitre">Carte de vœux 2027 du lycée Sévigné · décembre 2026 – janvier 2027</p>
  <div class="stages" style="margin-top:26px">
   <article class="stage"><h4>Le message</h4><p>« 2027, une année pour aller encore plus loin ensemble »</p></article>
   <article class="stage"><h4>Les couleurs</h4><p>Le bleu et l’orange du lycée, sur un fond beige.</p></article>
@@ -497,7 +497,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <article id="projet-cv" class="pageProjet" hidden aria-labelledby="titre-cv">
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-cv" tabindex="-1">CV vidéo</h2>
- <p class="sousTitre">Date à compléter</p>
+ <p class="sousTitre">Décembre 2026</p>
  <div class="stages" style="margin-top:26px">
   <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
   <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
@@ -526,7 +526,7 @@ const LOGOS={"InDesign":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAC
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
-const PROJETS=[['SDIS 08','sdis','Visuel du projet','Sept. – déc. 2026','Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici'],['Carte de vœux','voeux','La carte de vœux',undefined,'Carte de vœux 2027 pour le lycée Sévigné.']];
+const PROJETS=[['SDIS 08','sdis','Visuel du projet','Sept. – déc. 2026','Création d’un visuel pour la campagne de recrutement des sapeurs-pompiers volontaires du SDIS 08.'],['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['CV vidéo','cv','▶ La vidéo arrive ici','Déc. 2026'],['Carte de vœux','voeux','La carte de vœux','Déc. 2026 – janv. 2027','Carte de vœux 2027 pour le lycée Sévigné.']];
 $('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v,d='Date à compléter',x='Description à compléter.'],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">${d}</span><h3>${t}</h3><p>${x}</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
