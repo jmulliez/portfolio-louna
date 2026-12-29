@@ -375,6 +375,11 @@ footer>p{margin-top:32px;font-size:13px;opacity:.7}
 .stage .appris{margin-top:auto;width:100%;border-top:1px solid #c2247f44;padding-top:10px}
 .stage .appris b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c2247f}
 </style>
+<style>
+.projet .voirStages{margin:6px 0 0;font-size:14px;padding:9px 18px}
+.boiteStages .grand{aspect-ratio:16/9;max-height:38vh;width:100%;border-radius:22px;margin-bottom:16px;font-size:16px}
+.boiteStages[id^="detail"] .stages{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+</style>
 <!-- Stages : une fenêtre par formation, une carte <article class="stage"> par stage. -->
 <dialog id="stages-assp" class="boiteStages" aria-labelledby="titre-assp">
  <button type="button" class="fermer" aria-label="Fermer">×</button>
@@ -418,6 +423,51 @@ footer>p{margin-top:32px;font-size:13px;opacity:.7}
    </article>
  </div>
 </dialog>
+<!-- Détail des projets : une fenêtre par projet. -->
+<dialog id="detail-commonge" class="boiteStages" aria-labelledby="titre-commonge">
+ <button type="button" class="fermer" aria-label="Fermer">×</button>
+ <h3 id="titre-commonge">Com Monge</h3>
+ <p class="sousTitre">Date à compléter</p>
+ <div class="ph grand" data-photo="commonge">Visuel du projet</div>
+ <div class="stages">
+  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ </div>
+</dialog>
+<dialog id="detail-sdis" class="boiteStages" aria-labelledby="titre-sdis">
+ <button type="button" class="fermer" aria-label="Fermer">×</button>
+ <h3 id="titre-sdis">SDIS</h3>
+ <p class="sousTitre">Date à compléter</p>
+ <div class="ph grand" data-photo="sdis">Visuel du projet</div>
+ <div class="stages">
+  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ </div>
+</dialog>
+<dialog id="detail-voeux" class="boiteStages" aria-labelledby="titre-voeux">
+ <button type="button" class="fermer" aria-label="Fermer">×</button>
+ <h3 id="titre-voeux">Carte de vœux</h3>
+ <p class="sousTitre">Date à compléter</p>
+ <div class="ph grand" data-photo="voeux">La carte de vœux</div>
+ <div class="stages">
+  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ </div>
+</dialog>
+<dialog id="detail-cv" class="boiteStages" aria-labelledby="titre-cv">
+ <button type="button" class="fermer" aria-label="Fermer">×</button>
+ <h3 id="titre-cv">CV vidéo</h3>
+ <p class="sousTitre">Date à compléter</p>
+ <div class="ph grand" data-photo="cv">▶ La vidéo arrive ici</div>
+ <div class="stages">
+  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
+  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ </div>
+</dialog>
 <dialog id="courriel" aria-labelledby="titreMail">
  <form id="formMail">
   <button type="button" class="fermer" aria-label="Fermer">×</button>
@@ -440,7 +490,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
 const PROJETS=[['Com Monge','commonge','Visuel du projet'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
-$('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">Date à compléter</span><h3>${t}</h3><p>Description à compléter.</p></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
+$('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">Date à compléter</span><h3>${t}</h3><p>Description à compléter.</p><button type="button" class="voirStages" data-stages="detail-${k}" aria-haspopup="dialog">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
  $$('.app').forEach((a,i)=>{const l=legendes[i],s=a.firstElementChild,w=l.offsetWidth,e=W<=760?8:34,x=i%2?W/2+bord+e:x0-e-w;
