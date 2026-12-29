@@ -19,8 +19,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 |---|---|
 | Accueil | « Portfolio » dans un viseur photo ; au défilement, un trait serpente puis forme les initiales **CL**, et « Clouet Louna » remplace « Portfolio » |
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
-| Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone |
-| Expériences | Cartes des stages (à remplir) |
+| Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone ; un bouton « Voir mes stages » par formation |
 | Compétences | Un téléphone avec les applications et leurs noms |
 | Projets | Com Monge, SDIS, carte de vœux, CV vidéo |
 | Contact | Formulaire d'e-mail, LinkedIn, Instagram, crédits |
@@ -70,7 +69,7 @@ Compresser les grandes photos avant de les ajouter : elles sont intégrées dans
 
 ### Remplir les stages
 
-Dans `src/template.html`, section `<section id="experiences">` : chaque stage est une carte `<article class="stage">` (dates, structure, poste et ville, missions, ce que j'en retiens). Copier une carte pour en ajouter une, la supprimer pour en retirer, puis lancer `python3 build.py`.
+Dans `src/template.html`, chaque formation a sa fenêtre : `<dialog id="stages-assp">` et `<dialog id="stages-bts">`. Chaque stage est une carte `<article class="stage">`. Copier une carte pour en ajouter une, la supprimer pour en retirer, puis lancer `python3 build.py`.
 
 ### Modifier les textes
 
@@ -106,7 +105,7 @@ Chaque envoi sur `main` met ensuite le site à jour. Le site publié est visible
 - [ ] Photos des cinq passions et photos 1 à 6
 - [ ] Portrait en meilleure résolution
 - [ ] Objectifs
-- [ ] Stages (section Expériences)
+- [ ] Stages de chaque formation
 - [ ] Dates, descriptions et visuels des projets, CV vidéo
 - [ ] Liens LinkedIn et Instagram
 - [ ] Adresse e-mail de Louna (les messages arrivent pour l'instant chez Joseph)
