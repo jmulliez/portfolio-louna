@@ -21,7 +21,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
 | Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone ; un bouton « Voir mes stages » par formation |
 | Compétences | Un téléphone avec les applications et leurs noms |
-| Projets | Com Monge, SDIS, carte de vœux, CV vidéo ; un bouton « Voir le détail » par projet |
+| Projets | Com Monge, SDIS, carte de vœux, CV vidéo ; « Voir le détail » ouvre la page du projet |
 | Contact | Formulaire d'e-mail, LinkedIn, Instagram, crédits |
 
 Un menu apparaît à partir de « À propos » et surligne la section en cours.
@@ -73,7 +73,7 @@ Dans `src/template.html`, chaque formation a sa fenêtre : `<dialog id="stages-a
 
 ### Détail des projets
 
-Dans `src/template.html`, chaque projet a sa fenêtre : `<dialog id="detail-commonge">`, `detail-sdis`, `detail-voeux`, `detail-cv`. Y remplir la date, le contexte, le rôle et le résultat, puis lancer `python3 build.py`.
+Dans `src/template.html`, chaque projet a sa page : `<article id="projet-commonge">`, `projet-sdis`, `projet-voeux`, `projet-cv`. Elle remplace le portfolio à l'écran et possède sa propre adresse (`#projet-sdis`). Y remplir la date, le contexte, le rôle et le résultat, puis lancer `python3 build.py`.
 
 ### Modifier les textes
 
