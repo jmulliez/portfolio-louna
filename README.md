@@ -66,6 +66,8 @@ Prérequis : Python 3, sans bibliothèque à installer.
 | `commonge`, `sdis`, `voeux`, `cv` | Visuels des projets |
 | `aff1` à `aff4` | Frise des affiches SDIS |
 
+Les pages du dossier Com Monge sont les fichiers `assets/monge1.jpg` à `monge6.jpg`.
+
 Compresser les grandes photos avant de les ajouter : elles sont intégrées dans `index.html` et l'alourdissent.
 
 ### Remplir les stages

@@ -391,6 +391,8 @@ body.surPage>*:not(.pageProjet){display:none!important}
 .chrono .affiche{width:100%;aspect-ratio:210/297;border-radius:14px;background-color:#fff;box-shadow:0 14px 30px #4a0d3126}
 .chrono b{font:400 22px Simonetta,serif}.chrono small{font-size:13px;color:#c2247f;margin-top:-10px}
 @media(max-width:700px){.chrono{grid-template-columns:1fr;gap:34px}.chrono .affiche{max-width:280px}.chrono li:not(:last-child)::after{top:auto;bottom:-30px;left:50%;width:0;height:24px;border-top:0;border-left:3px dashed #c2247f}}
+[data-photo="commonge"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#1f2547!important}
+.dossier{display:grid;gap:26px}.dossier figure{margin:0}.dossier img{display:block;width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 14px 30px #4a0d3126}.dossier figcaption{margin-top:8px;text-align:center;font:400 22px Simonetta,serif}
 [data-photo="sdis"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#fff!important}
 @keyframes arrive{from{opacity:0;transform:translateX(60px)}}
 </style>
@@ -441,12 +443,20 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <article id="projet-commonge" class="pageProjet" hidden aria-labelledby="titre-commonge">
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-commonge" tabindex="-1">Com Monge</h2>
- <p class="sousTitre">Date à compléter</p>
- <div class="ph grand" data-photo="commonge">Visuel du projet</div>
- <div class="stages">
-  <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
-  <article class="stage"><h4>Mon rôle</h4><p>À compléter.</p></article>
-  <article class="stage"><h4>Le résultat</h4><p>À compléter.</p></article>
+ <p class="sousTitre">Stratégie de communication · décembre 2026 – février 2027</p>
+ <div class="stages" style="margin-top:26px">
+  <article class="stage"><h4>L’objectif</h4><p>Valoriser les formations BTS du lycée Gaspard Monge de Charleville-Mézières sur Parcoursup.</p></article>
+  <article class="stage"><h4>L’équipe</h4><p>Un projet mené à quatre, avec Shana Baudesson, Maëlys Borgnet et Lucille Wanschoor.</p></article>
+  <article class="stage"><h4>Le concept retenu</h4><p>« Le jeu des formations » : une série de vidéos inspirée du Trivial Pursuit pour déconstruire les idées reçues.</p></article>
+ </div>
+ <h3 class="titreFrise">Le dossier en images</h3>
+ <div class="dossier">
+  <figure><img src="{{monge1}}" alt="Stratégie de communication" loading="lazy"><figcaption>Stratégie de communication</figcaption></figure>
+  <figure><img src="{{monge2}}" alt="Trois pistes créatives" loading="lazy"><figcaption>Trois pistes créatives</figcaption></figure>
+  <figure><img src="{{monge3}}" alt="Le storyboard du concept retenu" loading="lazy"><figcaption>Le storyboard du concept retenu</figcaption></figure>
+  <figure><img src="{{monge4}}" alt="Le planning de réalisation" loading="lazy"><figcaption>Le planning de réalisation</figcaption></figure>
+  <figure><img src="{{monge5}}" alt="Le matériel nécessaire" loading="lazy"><figcaption>Le matériel nécessaire</figcaption></figure>
+  <figure><img src="{{monge6}}" alt="Le budget prévisionnel" loading="lazy"><figcaption>Le budget prévisionnel</figcaption></figure>
  </div>
 </article>
 <article id="projet-sdis" class="pageProjet" hidden aria-labelledby="titre-sdis">
@@ -503,14 +513,14 @@ body.surPage>*:not(.pageProjet){display:none!important}
 
 <script>
 // Pour ajouter les photos : mettre ici les images (chemin ou data URI)
-const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"",sdis:"{{aff4}}",voeux:"",cv:"",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
+const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"{{monge1}}",sdis:"{{aff4}}",voeux:"",cv:"",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
 // Logos officiels fournis par Louna (nom de l'application : image)
 const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","Illustrator":"{{logo_Illustrator}}","CapCut":"{{logo_CapCut}}","Instagram":"{{logo_Instagram}}","TikTok":"{{logo_TikTok}}","LinkedIn":"{{logo_LinkedIn}}","Photographie":"{{logo_Photo}}"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
-const PROJETS=[['Com Monge','commonge','Visuel du projet'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
-$('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">Date à compléter</span><h3>${t}</h3><p>Description à compléter.</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
+const PROJETS=[['Com Monge','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Stratégie de communication pour valoriser les BTS du lycée Monge.'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
+$('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v,d='Date à compléter',x='Description à compléter.'],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">${d}</span><h3>${t}</h3><p>${x}</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
  $$('.app').forEach((a,i)=>{const l=legendes[i],s=a.firstElementChild,w=l.offsetWidth,e=W<=760?8:34,x=i%2?W/2+bord+e:x0-e-w;
