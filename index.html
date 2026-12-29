@@ -364,7 +364,9 @@ footer>p{margin-top:32px;font-size:13px;opacity:.7}
 @keyframes carteStage{from{opacity:0;transform:translateY(50px) rotate(-5deg)}}
 .boiteStages h3{font:400 34px Simonetta,serif;margin:0;padding-right:44px}
 .boiteStages .sousTitre{margin:4px 0 22px;color:#c2247f}
-.boiteStages .fermer{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#4a0d31;font-size:24px;line-height:1;cursor:pointer}
+.boiteStages .fermer{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#4a0d31;font-size:24px;line-height:1;cursor:pointer;z-index:2;transition:background .2s,color .2s}
+.boiteStages .fermer:hover,.boiteStages .fermer:focus-visible{background:#c2247f;color:#fff}
+.boiteStages .fermer:focus-visible{outline:2px solid #c2247f;outline-offset:2px}
 .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .stage{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border-radius:22px;padding:22px 20px;line-height:1.5}
 .stage .periode{background:#ffd1ed;border-radius:99px;padding:4px 13px;font-size:13px}
