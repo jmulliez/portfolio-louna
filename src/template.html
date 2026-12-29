@@ -442,10 +442,9 @@ body.surPage>*:not(.pageProjet){display:none!important}
 <!-- Détail des projets : une page par projet, qui remplace le portfolio. -->
 <article id="projet-commonge" class="pageProjet" hidden aria-labelledby="titre-commonge">
  <button type="button" class="retour">← Retour aux projets</button>
- <h2 id="titre-commonge" tabindex="-1">Com Monge</h2>
- <p class="sousTitre">Stratégie de communication · décembre 2026 – février 2027</p>
+ <h2 id="titre-commonge" tabindex="-1" style="font-size:clamp(30px,10vw,104px)">Stratégie de communication</h2>
+ <p class="sousTitre">Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup · décembre 2026 – février 2027</p>
  <div class="stages" style="margin-top:26px">
-  <article class="stage"><h4>L’objectif</h4><p>Valoriser les formations BTS du lycée Gaspard Monge de Charleville-Mézières sur Parcoursup.</p></article>
   <article class="stage"><h4>L’équipe</h4><p>Un projet mené à quatre, avec Shana Baudesson, Maëlys Borgnet et Lucille Wanschoor.</p></article>
   <article class="stage"><h4>Le concept retenu</h4><p>« Le jeu des formations » : une série de vidéos inspirée du Trivial Pursuit pour déconstruire les idées reçues.</p></article>
  </div>
@@ -519,7 +518,7 @@ const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Dates et textes des projets à compléter ici
-const PROJETS=[['Com Monge','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Stratégie de communication pour valoriser les BTS du lycée Monge.'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
+const PROJETS=[['Stratégie de communication','commonge','Visuel du projet','Déc. 2026 – fév. 2027','Valorisation des formations BTS du lycée Gaspard Monge (Charleville-Mézières) sur Parcoursup.'],['SDIS','sdis','Visuel du projet'],['Carte de vœux','voeux','La carte de vœux'],['CV vidéo','cv','▶ La vidéo arrive ici']];
 $('#projets').insertAdjacentHTML('beforeend',PROJETS.map(([t,k,v,d='Date à compléter',x='Description à compléter.'],i)=>`<article class="projet" style="--i:${i}"><div><span class="date">${d}</span><h3>${t}</h3><p>${x}</p><button type="button" class="voirStages" data-projet="${k}">Voir le détail →</button></div><div class="ph" data-photo="${k}">${v}</div></article>`).join(''));
 const legendes=$$('.app figcaption').map((c,i)=>{const d=document.createElement('p');d.className='legende '+(i%2?'dr':'g');d.innerHTML=`<b>${c.textContent}</b>`;$('#legendes').append(d);return d});
 function place(){const tel=$('#tel'),W=innerWidth,bord=tel.offsetWidth/2,x0=W/2-bord,y0=tel.offsetTop-tel.offsetHeight/2;
