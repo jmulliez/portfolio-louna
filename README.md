@@ -20,6 +20,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 | Accueil | « Portfolio » dans un viseur photo ; au défilement, un trait serpente puis forme les initiales **CL**, et « Clouet Louna » remplace « Portfolio » |
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
 | Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone |
+| Expériences | Cartes des stages (à remplir) |
 | Compétences | Un téléphone avec les applications et leurs noms |
 | Projets | Com Monge, SDIS, carte de vœux, CV vidéo |
 | Contact | Formulaire d'e-mail, LinkedIn, Instagram, crédits |
@@ -67,6 +68,10 @@ Prérequis : Python 3, sans bibliothèque à installer.
 
 Compresser les grandes photos avant de les ajouter : elles sont intégrées dans `index.html` et l'alourdissent.
 
+### Remplir les stages
+
+Dans `src/template.html`, section `<section id="experiences">` : chaque stage est une carte `<article class="stage">` (dates, structure, poste et ville, missions, ce que j'en retiens). Copier une carte pour en ajouter une, la supprimer pour en retirer, puis lancer `python3 build.py`.
+
 ### Modifier les textes
 
 - **Textes des sections** : directement dans le HTML de `src/template.html`.
@@ -101,6 +106,7 @@ Chaque envoi sur `main` met ensuite le site à jour. Le site publié est visible
 - [ ] Photos des cinq passions et photos 1 à 6
 - [ ] Portrait en meilleure résolution
 - [ ] Objectifs
+- [ ] Stages (section Expériences)
 - [ ] Dates, descriptions et visuels des projets, CV vidéo
 - [ ] Liens LinkedIn et Instagram
 - [ ] Adresse e-mail de Louna (les messages arrivent pour l'instant chez Joseph)
