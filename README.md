@@ -38,7 +38,7 @@ Ouvrir `index.html` dans un navigateur. Le fichier est autonome : images, police
 ├── build.py            Génère index.html
 ├── src/
 │   └── template.html   Source : HTML, CSS, JavaScript
-├── assets/             Images au format PNG
+├── assets/             Images (PNG, JPG)
 └── fonts/              Polices au format WOFF2
 ```
 
@@ -64,6 +64,7 @@ Prérequis : Python 3, sans bibliothèque à installer.
 | `voile`, `auto`, `biathlon`, `cuisine`, `lecture` | Cartes des passions |
 | `p1` à `p6` | Pellicules de l'accueil |
 | `commonge`, `sdis`, `voeux`, `cv` | Visuels des projets |
+| `aff1` à `aff4` | Frise des affiches SDIS |
 
 Compresser les grandes photos avant de les ajouter : elles sont intégrées dans `index.html` et l'alourdissent.
 

@@ -391,6 +391,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 .chrono .affiche{width:100%;aspect-ratio:210/297;border-radius:14px;background-color:#fff;box-shadow:0 14px 30px #4a0d3126}
 .chrono b{font:400 22px Simonetta,serif}.chrono small{font-size:13px;color:#c2247f;margin-top:-10px}
 @media(max-width:700px){.chrono{grid-template-columns:1fr;gap:34px}.chrono .affiche{max-width:280px}.chrono li:not(:last-child)::after{top:auto;bottom:-30px;left:50%;width:0;height:24px;border-top:0;border-left:3px dashed #c2247f}}
+[data-photo="sdis"]{background-size:contain!important;background-repeat:no-repeat!important;background-color:#fff!important}
 @keyframes arrive{from{opacity:0;transform:translateX(60px)}}
 </style>
 <!-- Stages : une fenêtre par formation, une carte <article class="stage"> par stage. -->
@@ -452,13 +453,12 @@ body.surPage>*:not(.pageProjet){display:none!important}
  <button type="button" class="retour">← Retour aux projets</button>
  <h2 id="titre-sdis" tabindex="-1">SDIS</h2>
  <p class="sousTitre">Date à compléter</p>
- <div class="ph grand" data-photo="sdis">Visuel du projet</div>
  <h3 class="titreFrise">L’évolution de l’affiche</h3>
  <ol class="chrono">
-  <li><span class="repere" aria-hidden="true">1</span><div class="ph affiche" data-photo="aff1">Affiche 1</div><b>Affiche 1</b><small>La plus ancienne</small></li>
-  <li><span class="repere" aria-hidden="true">2</span><div class="ph affiche" data-photo="aff2">Affiche 2</div><b>Affiche 2</b></li>
-  <li><span class="repere" aria-hidden="true">3</span><div class="ph affiche" data-photo="aff3">Affiche 3</div><b>Affiche 3</b></li>
-  <li><span class="repere" aria-hidden="true">4</span><div class="ph affiche" data-photo="aff4">Affiche SDIS 08</div><b>Affiche SDIS 08</b><small>La plus récente</small></li>
+  <li><span class="repere" aria-hidden="true">1</span><div class="ph affiche" data-photo="aff1" role="img" aria-label="Affiche 1">Affiche 1</div><b>Affiche 1</b><small>La plus ancienne</small></li>
+  <li><span class="repere" aria-hidden="true">2</span><div class="ph affiche" data-photo="aff2" role="img" aria-label="Affiche 2">Affiche 2</div><b>Affiche 2</b></li>
+  <li><span class="repere" aria-hidden="true">3</span><div class="ph affiche" data-photo="aff3" role="img" aria-label="Affiche 3">Affiche 3</div><b>Affiche 3</b></li>
+  <li><span class="repere" aria-hidden="true">4</span><div class="ph affiche" data-photo="aff4" role="img" aria-label="Affiche SDIS 08">Affiche SDIS 08</div><b>Affiche SDIS 08</b><small>La plus récente</small></li>
  </ol>
  <div class="stages">
   <article class="stage"><h4>Le contexte</h4><p>À compléter.</p></article>
@@ -503,7 +503,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 
 <script>
 // Pour ajouter les photos : mettre ici les images (chemin ou data URI)
-const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"",sdis:"",voeux:"",cv:"",aff1:"",aff2:"",aff3:"",aff4:"",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
+const PHOTOS={portrait:"",voile:"",auto:"",biathlon:"",cuisine:"",lecture:"",commonge:"",sdis:"{{aff4}}",voeux:"",cv:"",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
 // Logos officiels fournis par Louna (nom de l'application : image)
 const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","Illustrator":"{{logo_Illustrator}}","CapCut":"{{logo_CapCut}}","Instagram":"{{logo_Instagram}}","TikTok":"{{logo_TikTok}}","LinkedIn":"{{logo_LinkedIn}}","Photographie":"{{logo_Photo}}"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
