@@ -133,7 +133,8 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 .passion small{display:block;font:700 12px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;color:var(--fonce)}
 .passion figcaption{font:400 clamp(20px,min(2.4vw,4vh),34px) Simonetta,serif;margin-top:6px}
 .c-voile{left:5%;top:38%;--w:min(20vw,36vh);--r:1}
-.c-auto{left:28%;top:33%;--w:min(23vw,42vh);--r:4/3}
+.c-auto{left:28%;top:31%;--w:min(23vw,42vh);--r:1}
+.passion .pile{display:grid;grid-template-rows:1.4fr 1fr;place-items:stretch;gap:5px;background:#fff}.pile>div{background:center/cover;min-width:0;min-height:0}
 .c-biathlon{left:54%;top:65%;--w:min(16vw,26vh);--r:4/3}
 .c-cuisine{left:63%;top:22%;--w:min(17vw,32vh);--r:1}
 .c-lecture{left:80%;top:52%;--w:min(15vw,27vh);--r:3/4}
@@ -153,7 +154,7 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 .p-passions h3,.p-qualites h3{left:20px;top:96px}
 .collage{position:absolute;left:20px;right:20px;top:160px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 .passion{position:static;width:auto;translate:none!important}.passion .ph{aspect-ratio:auto;height:13vh;border-width:4px}
-.c-voile{grid-column:1/-1}.passion .assemblage{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}.assemblage>div:first-child{grid-row:auto}
+.c-voile{grid-column:1/-1}.passion .assemblage{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}.assemblage>div:first-child{grid-row:auto}.passion .pile{grid-template-rows:1fr;grid-template-columns:2fr 1fr}
 .p-qualites ul{inset:28% 20px 10% 20px}.p-qualites li:nth-child(n){margin-left:0}.p-qualites li:nth-child(even){margin-left:auto}
 }
 </style>
@@ -175,7 +176,7 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
    </div>
    <div class="pan p-passions">
     <h3>Mes passions</h3>
-    <div class="collage"><figure class="passion c-voile" data-v=".12"><small>Sport</small><div class="ph assemblage"><div data-photo="voile" role="img" aria-label="Louna sur un catamaran"></div><div data-photo="bateau" role="img" aria-label="Deux voiliers sur la mer"></div><div data-photo="plage" role="img" aria-label="Louna avec un paddle près de la plage"></div></div><figcaption>Voile</figcaption></figure><figure class="passion c-auto" data-v="-.1"><small>Sport</small><div class="ph" data-photo="auto"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 42h6m12 0h20m12 0h6v-7l-14-4-10-9H24l-6 10-14 3zM26 22v9h20"/><circle cx="16" cy="43" r="6"/><circle cx="48" cy="43" r="6"/></svg></div><figcaption>Sport auto</figcaption></figure><figure class="passion c-biathlon" data-v=".22"><small>Sport</small><div class="ph" data-photo="biathlon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="5"/><path d="M32 2v10M32 52v10M2 32h10M52 32h10"/></svg></div><figcaption>Biathlon</figcaption></figure><figure class="passion c-cuisine" data-v=".04"><small>À la maison</small><div class="ph" data-photo="cuisine"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40V30c-12-2-10-18 3-16 3-10 19-10 22 0 13-2 15 14 3 16v10zM18 40v14h28V40"/></svg></div><figcaption>Cuisine</figcaption></figure><figure class="passion c-lecture" data-v=".3"><small>Au calme</small><div class="ph" data-photo="lecture"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16C24 10 14 10 6 13v39c8-3 18-3 26 3 8-6 18-6 26-3V13c-8-3-18-3-26 3zm0 0v39"/></svg></div><figcaption>Lecture</figcaption></figure></div>
+    <div class="collage"><figure class="passion c-voile" data-v=".12"><small>Sport</small><div class="ph assemblage"><div data-photo="voile" role="img" aria-label="Louna sur un catamaran"></div><div data-photo="bateau" role="img" aria-label="Deux voiliers sur la mer"></div><div data-photo="plage" role="img" aria-label="Louna avec un paddle près de la plage"></div></div><figcaption>Voile</figcaption></figure><figure class="passion c-auto" data-v="-.1"><small>Sport</small><div class="ph pile"><div data-photo="f1" role="img" aria-label="Monoplace de Formule 1 exposée dans une fan zone"></div><div data-photo="auto" role="img" aria-label="Circuit automobile"></div></div><figcaption>Sport auto</figcaption></figure><figure class="passion c-biathlon" data-v=".22"><small>Sport</small><div class="ph" data-photo="biathlon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="5"/><path d="M32 2v10M32 52v10M2 32h10M52 32h10"/></svg></div><figcaption>Biathlon</figcaption></figure><figure class="passion c-cuisine" data-v=".04"><small>À la maison</small><div class="ph" data-photo="cuisine"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40V30c-12-2-10-18 3-16 3-10 19-10 22 0 13-2 15 14 3 16v10zM18 40v14h28V40"/></svg></div><figcaption>Cuisine</figcaption></figure><figure class="passion c-lecture" data-v=".3"><small>Au calme</small><div class="ph" data-photo="lecture"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16C24 10 14 10 6 13v39c8-3 18-3 26 3 8-6 18-6 26-3V13c-8-3-18-3-26 3zm0 0v39"/></svg></div><figcaption>Lecture</figcaption></figure></div>
    </div>
    <div class="pan p-qualites">
     <h3>Mes qualités</h3>
@@ -515,7 +516,7 @@ body.surPage>*:not(.pageProjet){display:none!important}
 
 <script>
 // Pour ajouter les photos : mettre ici les images (chemin ou data URI)
-const PHOTOS={portrait:"",voile:"{{passion_voile}}",auto:"{{passion_auto}}",biathlon:"",cuisine:"{{passion_cuisine}}",lecture:"",bateau:"{{passion_bateau}}",plage:"{{passion_plage}}",commonge:"{{monge1}}",sdis:"{{logosdis}}",voeux:"{{voeux1}}",cv:"{{cvposter}}",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
+const PHOTOS={portrait:"",voile:"{{passion_voile}}",auto:"{{passion_auto}}",biathlon:"",cuisine:"{{passion_cuisine}}",lecture:"",bateau:"{{passion_bateau}}",f1:"{{passion_f1}}",plage:"{{passion_plage}}",commonge:"{{monge1}}",sdis:"{{logosdis}}",voeux:"{{voeux1}}",cv:"{{cvposter}}",aff1:"{{aff1}}",aff2:"{{aff2}}",aff3:"{{aff3}}",aff4:"{{aff4}}",p1:"",p2:"",p3:"",p4:"",p5:"",p6:""};
 // Logos officiels fournis par Louna (nom de l'application : image)
 const LOGOS={"InDesign":"{{logo_InDesign}}","Adobe Express":"{{logo_Express}}","Illustrator":"{{logo_Illustrator}}","CapCut":"{{logo_CapCut}}","Instagram":"{{logo_Instagram}}","TikTok":"{{logo_TikTok}}","LinkedIn":"{{logo_LinkedIn}}","Photographie":"{{logo_Photo}}"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
