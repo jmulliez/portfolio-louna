@@ -21,7 +21,7 @@ Portfolio en une page de **Louna Clouet**, étudiante en BTS Communication : un 
 | À propos | Défilement horizontal : qui je suis, mon parcours, mes passions, mes qualités, mes objectifs |
 | Formations | Frise : Bac pro ASSP, BTS Communication, formation télépilotage de drone ; un bouton « Voir mes stages » par formation |
 | Compétences | Un téléphone avec les applications et leurs noms |
-| Projets | SDIS, stratégie de communication (Com Monge), CV vidéo, carte de vœux ; « Voir le détail » ouvre la page du projet |
+| Projets | SDIS 08, stratégie de communication (Com Monge), CV vidéo, carte de vœux ; « Voir le détail » ouvre la page du projet |
 | Contact | Formulaire d'e-mail, LinkedIn, Instagram, crédits |
 
 Un menu apparaît à partir de « À propos » et surligne la section en cours.
