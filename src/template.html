@@ -245,8 +245,12 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
 <style>
 #benevolat{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4vh;padding:90px 16px 50px;background:#ffd1ed;color:#4a0d31}
 #benevolat h2{font-size:clamp(40px,min(8vw,12vh),120px);text-align:center;margin:0;color:#c2247f}
-#benevolat .stage{width:min(620px,100%);box-shadow:0 20px 45px #4a0d3130}
-#benevolat .stage .mission{font-size:15px}
+#benevolat .stage{width:min(900px,100%);box-shadow:0 20px 45px #4a0d3130}
+.temps{list-style:none;margin:6px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.temps>li{background:#ffe6f5;border-radius:16px;padding:14px;border-top:5px solid #c2247f}
+.temps b{display:block;font:400 22px Simonetta,serif;color:#c2247f;margin-bottom:6px}
+.stage .temps ul{margin:0;padding-left:16px}.temps ul li{margin:4px 0;font-size:15px;line-height:1.35}
+@media(max-width:760px){.temps{grid-template-columns:1fr;gap:8px}.temps>li{padding:8px 12px;border-top:0;border-left:5px solid #c2247f}.temps b{font-size:18px;margin-bottom:2px}.temps ul li{margin:1px 0;font-size:13.5px}}
 </style>
 <section id="benevolat" data-p>
  <h2>Mon bénévolat</h2>
@@ -254,9 +258,11 @@ nav a[aria-current]{background:var(--fonce);color:#fff}
   <span class="periode">2024 · 2 mois</span>
   <h4>Aide-monitrice</h4>
   <p class="lieu">Club nautique de Diélette (50)</p>
-  <p class="mission">Préparation du matériel utilisé durant la journée et distribution à chaque stagiaire.</p>
-  <p class="mission">Mise à l’eau des bateaux en début de séance, puis sortie des bateaux à la fin.</p>
-  <p class="mission">Aide au moniteur pendant les séances : pose de bouées sur le plan d’eau pour créer un parcours, surveillance des bateaux autour de celui du moniteur.</p>
+  <ol class="temps">
+   <li><b>Avant la séance</b><ul><li>Préparer le matériel</li><li>Le distribuer à chaque stagiaire</li><li>Mettre les bateaux à l’eau</li></ul></li>
+   <li><b>Pendant</b><ul><li>Poser les bouées du parcours</li><li>Surveiller les bateaux autour du moniteur</li></ul></li>
+   <li><b>Après la séance</b><ul><li>Sortir les bateaux de l’eau</li></ul></li>
+  </ol>
  </article>
 </section>
 
